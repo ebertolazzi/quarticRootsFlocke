@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>quarticRootsFlocke: quarticRootsFlocke tutorial &#8212; quarticRootsFlocke</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8969bc74" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=61243dd2"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Related Pages" href="pages.html" />
+    <link rel="prev" title="C++ API" href="../../index_CPP.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.2.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="quarticRootsFlocke - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="quarticRootsFlocke - home"/>
+  
+  
+    <p class="title logo__title">quarticRootsFlocke</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/quarticRootsFlocke" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/quarticRootsFlocke/releases" title="Releases" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/quarticRootsFlocke" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/quarticRootsFlocke/releases" title="Releases" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="pages.html">Related Pages</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="namespaces_namespaces.html">Namespaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="namespaces.html">Namespace List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="namespacemembers_namespace_members.html">Namespace Members</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="annotated_classes.html">Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="annotated.html">Class List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="classes.html">Class Index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="functions_class_members.html">Class Members</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="files.html">Files</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index_CPP.html" class="nav-link">C++ API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">quarticRootsFlocke: quarticRootsFlocke tutorial</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="quarticrootsflocke">
+<h1>quarticRootsFlocke<a class="headerlink" href="#quarticrootsflocke" title="Link to this heading">#</a></h1>
+<div class="toctree-wrapper compound">
+</div>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>quarticRootsFlocke: quarticRootsFlocke tutorial</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">quarticRootsFlocke
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div><div class="header">
+  <div class="headertitle"><div class="title">quarticRootsFlocke tutorial </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_doc__generate_2tutorial"></a></p>
+<p><span class="tt">quarticRootsFlocke</span> computes the roots of real-coefficient polynomials. The public header is <span class="tt"><a class="el" href="_polynomial_roots_8hh_source.html">PolynomialRoots.hh</a></span>; everything lives in namespace <span class="tt"><a class="el" href="namespace_polynomial_roots.html">PolynomialRoots</a></span>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Solvers</h1>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;PolynomialRoots.hh&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespace_polynomial_roots.html">PolynomialRoots</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">double</span> coeffs[] = { 8, -8, 16, -16, 8, -8 };</div>
+<div class="line"><span class="keywordtype">double</span> zeror[5], zeroi[5];</div>
+<div class="line"><span class="keywordtype">int</span>    degree = 5;</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_enumeration" href="namespace_polynomial_roots.html#a53e1ea0ad565b5ac2d6e2e9554d2c384">RootsError</a> err = <a class="code hl_function" href="namespace_polynomial_roots.html#a745d0a648d13e6ce1e5822e71599a0d4">jenkins_traub_roots</a>( coeffs, degree, zeror, zeroi );</div>
+<div class="line"><span class="keywordflow">if</span> ( err != <a class="code hl_enumvalue" href="namespace_polynomial_roots.html#a53e1ea0ad565b5ac2d6e2e9554d2c384ad0749aaba8b833466dfcbb0428e4f89c">RootsError::SUCCESS</a> ) {</div>
+<div class="line">  std::cerr &lt;&lt; <span class="stringliteral">&quot;failed: &quot;</span> &lt;&lt; <a class="code hl_function" href="namespace_polynomial_roots.html#ab823df2d734d8cb943e2695aebe7b2cf">to_string</a>(err) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">} <span class="keywordflow">else</span> {</div>
+<div class="line">  <span class="keywordflow">for</span> ( <span class="keywordtype">int</span> i = 0; i &lt; degree; ++i )</div>
+<div class="line">    std::cout &lt;&lt; zeror[i] &lt;&lt; <span class="stringliteral">&quot; + I*&quot;</span> &lt;&lt; zeroi[i] &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespace_polynomial_roots_html"><div class="ttname"><a href="namespace_polynomial_roots.html">PolynomialRoots</a></div><div class="ttdef"><b>Definition</b> PolynomialRoots-1-Quadratic.cc:25</div></div>
+<div class="ttc" id="anamespace_polynomial_roots_html_a53e1ea0ad565b5ac2d6e2e9554d2c384"><div class="ttname"><a href="namespace_polynomial_roots.html#a53e1ea0ad565b5ac2d6e2e9554d2c384">PolynomialRoots::RootsError</a></div><div class="ttdeci">RootsError</div><div class="ttdef"><b>Definition</b> PolynomialRoots.hh:82</div></div>
+<div class="ttc" id="anamespace_polynomial_roots_html_a53e1ea0ad565b5ac2d6e2e9554d2c384ad0749aaba8b833466dfcbb0428e4f89c"><div class="ttname"><a href="namespace_polynomial_roots.html#a53e1ea0ad565b5ac2d6e2e9554d2c384ad0749aaba8b833466dfcbb0428e4f89c">PolynomialRoots::RootsError::SUCCESS</a></div><div class="ttdeci">@ SUCCESS</div><div class="ttdoc">all the roots have been computed</div><div class="ttdef"><b>Definition</b> PolynomialRoots.hh:83</div></div>
+<div class="ttc" id="anamespace_polynomial_roots_html_a745d0a648d13e6ce1e5822e71599a0d4"><div class="ttname"><a href="namespace_polynomial_roots.html#a745d0a648d13e6ce1e5822e71599a0d4">PolynomialRoots::jenkins_traub_roots</a></div><div class="ttdeci">RootsError jenkins_traub_roots(real_type const *op, integer const Degree, real_type *zeror, real_type *zeroi)</div><div class="ttdef"><b>Definition</b> PolynomialRoots-Jenkins-Traub.cc:747</div></div>
+<div class="ttc" id="anamespace_polynomial_roots_html_ab823df2d734d8cb943e2695aebe7b2cf"><div class="ttname"><a href="namespace_polynomial_roots.html#ab823df2d734d8cb943e2695aebe7b2cf">PolynomialRoots::to_string</a></div><div class="ttdeci">char const * to_string(RootsError const e)</div><div class="ttdoc">Return a human readable description of a RootsError value.</div><div class="ttdef"><b>Definition</b> PolynomialRoots-Jenkins-Traub.cc:733</div></div>
+</div><!-- fragment --><p><span class="tt">roots()</span> is kept as a thin wrapper returning the same codes as plain integers.</p>
+<p>For the specialized low-degree solvers:</p>
+<div class="fragment"><div class="line">Quadratic q2(a,b,c);</div>
+<div class="line">Cubic     q3(a,b,c,d);</div>
+<div class="line">Quartic   q4(a,b,c,d,e);</div>
+<div class="line"> </div>
+<div class="line">q4.info( std::cout );          <span class="comment">// human readable report</span></div>
+<div class="line"><span class="keywordtype">bool</span>   ok = q4.check();        <span class="comment">// silent quality check</span></div>
+<div class="line"><span class="keywordtype">double</span> be = q4.backward_error();</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Reading the roots</h2>
+<p>Every solver stores its roots in a flat set of real components; the complex pairs are reconstructed on demand:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">int</span> n = q4.num_roots();              <span class="comment">// real + complex</span></div>
+<div class="line"><span class="keywordtype">int</span> r = q4.num_real_roots();</div>
+<div class="line"><span class="keywordtype">int</span> c = q4.num_complex_roots();</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordflow">for</span> ( <span class="keywordtype">int</span> i = 0; i &lt; n; ++i ) {</div>
+<div class="line">  <span class="keyword">auto</span> z = q4.root(i);               <span class="comment">// complex_type, throws if i is out of range</span></div>
+<div class="line">  std::cout &lt;&lt; z.real() &lt;&lt; <span class="stringliteral">&quot; + I*&quot;</span> &lt;&lt; z.imag() &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">double</span> rr[4];</div>
+<div class="line"><span class="keywordtype">int</span> nr = q4.get_real_roots( rr );    <span class="comment">// only the real ones, ascending</span></div>
+<div class="line">nr = q4.get_positive_roots( rr );</div>
+<div class="line">nr = q4.get_negative_roots( rr );</div>
+<div class="line">nr = q4.get_roots_in_range( lo, hi, rr );</div>
+<div class="line">nr = q4.get_roots_in_open_range( lo, hi, rr );</div>
+</div><!-- fragment --><p>Note that <span class="tt">real_root0()</span> / <span class="tt">real_root1()</span> return the <em>stored components</em>: when the roots are a conjugate pair they are the real and the imaginary part of that pair, not two real roots. Use <span class="tt">root(i)</span> or <span class="tt">get_real_roots()</span> when in doubt.</p>
+<p>Non-finite coefficients and out-of-range root indices throw <span class="tt">std::runtime_error</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Multiple roots</h2>
+<div class="fragment"><div class="line"><span class="keywordtype">int</span> m  = q4.root_multiplicity(i);     <span class="comment">// multiplicity of the i-th root</span></div>
+<div class="line"><span class="keywordtype">int</span> mx = q4.max_root_multiplicity();</div>
+<div class="line"><span class="keywordtype">bool</span> d = q4.double_root();            <span class="comment">// a root of multiplicity exactly 2</span></div>
+<div class="line"><span class="keywordtype">bool</span> t = q4.triple_root();</div>
+<div class="line"><span class="keywordtype">bool</span> f = q4.quadruple_root();         <span class="comment">// Quartic only</span></div>
+</div><!-- fragment --><p>In floating point two roots are "the same root" when no perturbation of the last bits of the coefficients can tell them apart, so the test cannot be an exact comparison nor a fixed tolerance. The library applies the classical characterization of a root of multiplicity <span class="tt">m</span> at <span class="tt">c</span>, namely <span class="tt">p(c) = p'(c) = ... = p^(m-1)(c) = 0</span>, and compares each of those Taylor coefficients with the one of the polynomial built from the <em>absolute values</em> of the coefficients, scaled by the unit roundoff:</p>
+<div class="fragment"><div class="line">|p^(j)(c)/j!|  &lt;=  K * eps * A_j(|c|),    j = 0 ... m-1</div>
+</div><!-- fragment --><p>Both sides come from the same Horner shift, so the criterion needs no assumption on the magnitude of the roots and adapts by itself to the scalar type: <span class="tt">machine_eps&lt;T_real&gt;()</span> is the only precision-dependent quantity, which is why the very same code resolves roots <span class="tt">1e-10</span> apart with <span class="tt">QuarticHQ</span> while <span class="tt">Quartic</span> reports them as a double root.</p>
+<p><span class="tt">is_multiple_root()</span> exposes the test and <span class="tt">multiple_root_separation()</span> the companion estimate of how far such roots spread, <span class="tt">(eps * S(c) / (|p^(m)(c)|/m!))^(1/m)</span> — the familiar rule that a double root keeps half the significant digits and a triple root a third of them. The safety factor is <span class="tt">multiple_root_safety_factor</span>; with its default value of 64, measured over 100000 random polynomials spanning six decades of scale, every exact multiple root of the tested families is recognized (worst case 99.5%) and no multiplicity is reported for roots separated by more than <span class="tt">1e-5</span> in relative terms. The band around <span class="tt">sqrt(eps)</span> is intrinsically ambiguous and no algorithm can do better there.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Accuracy</h2>
+<p><span class="tt">check()</span> and <span class="tt">backward_error()</span> measure the <b>relative backward error</b></p>
+<div class="fragment"><div class="line">|p(r)| / sum_k |a_k| |r|^(n-k)</div>
+</div><!-- fragment --><p>rather than the bare residual <span class="tt">|p(r)|</span>, which grows with the magnitude of the root and of the coefficients and is therefore meaningless as an absolute quality threshold.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Precision backends</h1>
+<p>The library is built around <span class="tt">double</span> by default:</p>
+<ul>
+<li><span class="tt">Quadratic</span>, <span class="tt">Cubic</span>, <span class="tt">Quartic</span> - the standard <span class="tt">double</span> solvers</li>
+<li><span class="tt">QuadraticHQ</span>, <span class="tt">CubicHQ</span>, <span class="tt">QuarticHQ</span> - the optional high-quality solvers</li>
+</ul>
+<p>The <span class="tt">HQ</span> classes are the same class templates instantiated on <span class="tt">boost::multiprecision::cpp_bin_float_100</span> (exposed as <span class="tt"><a class="el" href="namespace_polynomial_roots.html#a22912864a1504f14748ad68164f67f88" title="High-precision scalar type used when multiprecision support is enabled.">PolynomialRoots::quad_real</a></span>). They are compiled <b>only</b> when the project is configured with <span class="tt">-DQRF_ENABLE_ARBITRARY_PRECISION=ON</span> <em>and</em> the Boost headers are found; in that case the macro <span class="tt">POLYNOMIAL_ROOTS_HAS_MULTIPRECISION</span> is defined to 1 for the library and for every consumer of the CMake target.</p>
+<p>Boost is resolved, in order, from a local <span class="tt">../boost</span> checkout, from <span class="tt">find_package(Boost)</span>, from <span class="tt">BOOST_ROOT</span> / <span class="tt">BOOST_INCLUDEDIR</span>, and finally from the usual Homebrew prefixes (see <span class="tt">cmake/ResolveBoostMultiprecision.cmake</span>).</p>
+<p>The Jenkins-Traub entry point is <span class="tt">double</span> only. </p>
+</div></div><!-- PageDoc -->
+
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

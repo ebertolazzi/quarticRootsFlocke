@@ -1,0 +1,14 @@
+.. meta::fd592d0bb4f221e984fb8f5fcdde909ad978d373909672dd64c85d11558f67c3d886bbce238c936f2908727e8962483937b9867695c7340e553e8476824359f4
+
+:orphan:
+
+.. title:: quarticRootsFlocke: src/PolynomialRoots-complex.hxx Source File
+
+src/PolynomialRoots-complex.hxx Source File
+===========================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _polynomial_roots-complex_8hxx_source.html

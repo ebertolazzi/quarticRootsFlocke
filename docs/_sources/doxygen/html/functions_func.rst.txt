@@ -1,0 +1,14 @@
+.. meta::964371cc36afac8954bc896964606ad2ceea594a81b413e8df55cf509d4e3f4d252242d78dc8f889c21e8343d0d576c1c576fb0f256c54d36213e9f19eee3fda
+
+:orphan:
+
+.. title:: quarticRootsFlocke: Class Members - Functions
+
+Class Members - Functions
+=========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: functions_func.html

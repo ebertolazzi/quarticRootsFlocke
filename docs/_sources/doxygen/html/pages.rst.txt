@@ -1,0 +1,14 @@
+.. meta::0fa949dfba0f52ace78024a1b13598045fdef7f9b25b8820d3281f6c4caf8c62ee9ce8aeb09b474db02642ee94418a76487ab9689016601ec590ca201ac84d5d
+
+:orphan:
+
+.. title:: quarticRootsFlocke: Related Pages
+
+Related Pages
+=============
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: pages.html

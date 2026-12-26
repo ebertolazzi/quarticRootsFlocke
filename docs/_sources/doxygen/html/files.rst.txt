@@ -1,0 +1,14 @@
+.. meta::f489d3719c95b5551419af7af36f3c61e3e6d167c4314074bbc7c85eb5a488a53704faee2c68b5bb74154d26e9c0e3a28fc7e7b0d405b3eb9fc44edf4ca1a9dc
+
+:orphan:
+
+.. title:: quarticRootsFlocke: File List
+
+File List
+=========
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: files.html

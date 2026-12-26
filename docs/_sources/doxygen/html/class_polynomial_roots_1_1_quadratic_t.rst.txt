@@ -1,0 +1,14 @@
+.. meta::f139c58f6b985b51254287cfb282abf4533add91e55fdf6252f3a1fa313af208492cc8aa0227595022d63b6f348e7594b56f72cb613449dee94e4cf19356f4ba
+
+:orphan:
+
+.. title:: quarticRootsFlocke: PolynomialRoots::QuadraticT&lt; T_real, T_complex &gt; Class Template Reference
+
+QuadraticT&lt; T\_real, T\_complex &gt; Class Template Reference
+================================================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_polynomial_roots_1_1_quadratic_t.html

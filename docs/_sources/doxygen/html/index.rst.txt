@@ -1,0 +1,24 @@
+.. meta::cbb9a6624c3530e0759ae1a549de8061da55ef7a1fa7af88b016f7c56cb10191e8e00004d8a1cf526c8b2c5dfd544aafb29bd7d12156c68176668ad3d4183951
+
+:orphan:
+
+.. title:: quarticRootsFlocke: quarticRootsFlocke tutorial
+
+quarticRootsFlocke
+==================
+
+.. toctree::
+   :caption: Main Page
+   :maxdepth: 2
+   :hidden:
+
+   Related Pages <pages>
+   Namespaces <namespaces_namespaces>
+   Classes <annotated_classes>
+   Files <files>
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: index.html

@@ -1,0 +1,14 @@
+.. meta::ae8fdd31e4bbbe69284d4318b751c1c4e5a7be86fa6f1061794815b4e294379b9a91cdd6ae1071ae83b5d7f3ab53d901404b012eb5a5c4b96a82cb233f78f51d
+
+:orphan:
+
+.. title:: quarticRootsFlocke: src/PolynomialRoots.hh Source File
+
+src/PolynomialRoots.hh Source File
+==================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _polynomial_roots_8hh_source.html

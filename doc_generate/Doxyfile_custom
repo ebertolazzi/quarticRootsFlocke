@@ -1,0 +1,41 @@
+@INCLUDE = Doxyfile
+
+PROJECT_NAME           = "quarticRootsFlocke"
+# The public header PolynomialRoots.hh (with PolynomialRoots-complex.hxx) and
+# the .cc implementations all live in ../src; tutorial.md is the main page.
+INPUT                  = ../src tutorial.md
+FILE_PATTERNS          = *.c *.cc *.h *.hh *.hxx *.cxx
+INCLUDE_FILE_PATTERNS  =
+RECURSIVE              = YES
+USE_MDFILE_AS_MAINPAGE = tutorial.md
+USE_MATHJAX            = YES
+MATHJAX_VERSION        = MathJax_3
+SEARCHENGINE           = NO   # deactivate search engine (as sphinx has it's own search)
+SOURCE_BROWSER         = NO
+INLINE_SOURCES         = NO
+REFERENCES_LINK_SOURCE = NO
+# doxygen 1.18 crashes randomly (bus error) with parallel threads; one
+# thread is reliable and takes about a second
+NUM_PROC_THREADS       = 1
+OUTPUT_DIRECTORY       = doxygen
+GENERATE_TAGFILE       = doxygen/html/tagfile.xml  # generate a tag file (also used by doxylink)
+# document the optional Boost.Multiprecision (HQ) solvers too
+PREDEFINED             = DOXYGEN_SHOULD_SKIP_THIS POLYNOMIAL_ROOTS_HAS_MULTIPRECISION=1
+# doxysphinx refuses to run unless these two are set (do not comment them out)
+DOT_IMAGE_FORMAT       = svg  # generates nicer svg images
+INTERACTIVE_SVG        = YES  # to be able to scroll and zoom into big images
+ALIASES                = html_image{2}="\image html \1' \2"
+HTML_EXTRA_STYLESHEET  = doxygen-awesome.css
+# AUTO_LIGHT keeps the colors in CSS variables; doxysphinx scopes the
+# stylesheet so its own dark block never applies, and the dark palette is bound
+# to the Sphinx theme switch in _static/doxygen-dark.css
+HTML_COLORSTYLE        = AUTO_LIGHT
+HTML_OUTPUT            = html
+# keep the undocumented-symbol warnings in a log (rake doc counts them)
+WARN_LOGFILE           = doxygen_warnings.log
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_NO_PARAMDOC       = YES
+WARN_IF_UNDOC_ENUM_VAL = YES
+# LaTeX/PDF output is never consumed (Sphinx is the published site)
+GENERATE_LATEX         = NO

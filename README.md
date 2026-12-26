@@ -13,7 +13,7 @@ solvers.
 ## Requirements
 
 - a C++20 compiler
-- CMake >= 3.16
+- CMake >= 3.28
 - Boost headers, **only** when the optional multiprecision backend is enabled
 
 ## Usage
@@ -276,8 +276,9 @@ Three further changes may affect existing code:
 - [github](https://github.com/ebertolazzi/quarticRootsFlocke)
 - [online doc](http://ebertolazzi.github.io/quarticRootsFlocke)
 
-The `docs/` directory holds the generated Doxygen output published through
-GitHub Pages; it is regenerated from `doxygen/`.
+The `docs/` directory holds the generated site (Doxygen + Sphinx) published through
+GitHub Pages; it is regenerated from `doc_generate/` with `rake doc_install`
+(see `doc_generate/README-DOC.md`).
 
 ## References
 

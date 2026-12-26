@@ -1,0 +1,1862 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>quarticRootsFlocke: PolynomialRoots Namespace Reference &#8212; quarticRootsFlocke</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8969bc74" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=61243dd2"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/namespace_polynomial_roots';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.2.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="quarticRootsFlocke - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="quarticRootsFlocke - home"/>
+  
+  
+    <p class="title logo__title">quarticRootsFlocke</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/quarticRootsFlocke" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/quarticRootsFlocke/releases" title="Releases" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/quarticRootsFlocke" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/quarticRootsFlocke/releases" title="Releases" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">quarticRootsFlocke: PolynomialRoots Namespace Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="polynomialroots-namespace-reference">
+<h1>PolynomialRoots Namespace Reference<a class="headerlink" href="#polynomialroots-namespace-reference" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>quarticRootsFlocke: PolynomialRoots Namespace Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">quarticRootsFlocke
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">PolynomialRoots Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:detail" id="r_detail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespace_polynomial_roots_1_1detail.html">detail</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:CubicT" id="r_CubicT"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_polynomial_roots_1_1_cubic_t.html">CubicT</a></td></tr>
+<tr class="memitem:quad_5Fcomplex" id="r_quad_5Fcomplex"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lightweight complex number type used by the high-precision solvers.  <a href="class_polynomial_roots_1_1quad__complex.html#details">More...</a><br /></td></tr>
+<tr class="memitem:QuadraticT" id="r_QuadraticT"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_polynomial_roots_1_1_quadratic_t.html">QuadraticT</a></td></tr>
+<tr class="memitem:QuarticT" id="r_QuarticT"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_polynomial_roots_1_1_quartic_t.html">QuarticT</a></td></tr>
+<tr class="memitem:real_5Fcomplex" id="r_real_5Fcomplex"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lightweight complex number type used by the standard-precision solvers.  <a href="class_polynomial_roots_1_1real__complex.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:ae73a09b98676809c877ce871374351f3" id="r_ae73a09b98676809c877ce871374351f3"><td class="memItemLeft"><a id="ae73a09b98676809c877ce871374351f3" name="ae73a09b98676809c877ce871374351f3"></a>
+using&#160;</td><td class="memItemRight"><b>real_type</b> = double</td></tr>
+<tr class="memdesc:ae73a09b98676809c877ce871374351f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scalar type used by the standard-precision API. <br /></td></tr>
+<tr class="memitem:a44559b8e2d68c7722099875c998a4fa3" id="r_a44559b8e2d68c7722099875c998a4fa3"><td class="memItemLeft"><a id="a44559b8e2d68c7722099875c998a4fa3" name="a44559b8e2d68c7722099875c998a4fa3"></a>
+using&#160;</td><td class="memItemRight"><b>integer</b> = int</td></tr>
+<tr class="memdesc:a44559b8e2d68c7722099875c998a4fa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integer type used for degrees, counts and indices. <br /></td></tr>
+<tr class="memitem:ab0e7ba2bd5b076ead1a1fcffa6f34c9a" id="r_ab0e7ba2bd5b076ead1a1fcffa6f34c9a"><td class="memItemLeft"><a id="ab0e7ba2bd5b076ead1a1fcffa6f34c9a" name="ab0e7ba2bd5b076ead1a1fcffa6f34c9a"></a>
+using&#160;</td><td class="memItemRight"><b>ostream_type</b> = std::basic_ostream&lt;char&gt;</td></tr>
+<tr class="memdesc:ab0e7ba2bd5b076ead1a1fcffa6f34c9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Output stream type used by diagnostic methods. <br /></td></tr>
+<tr class="memitem:ac9a5eaa60802bde63478ea37ab79cd2f" id="r_ac9a5eaa60802bde63478ea37ab79cd2f"><td class="memItemLeft"><a id="ac9a5eaa60802bde63478ea37ab79cd2f" name="ac9a5eaa60802bde63478ea37ab79cd2f"></a>
+using&#160;</td><td class="memItemRight"><b>istream_type</b> = std::basic_istream&lt;char&gt;</td></tr>
+<tr class="memdesc:ac9a5eaa60802bde63478ea37ab79cd2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Input stream type reserved for formatted input helpers. <br /></td></tr>
+<tr class="memitem:a22912864a1504f14748ad68164f67f88" id="r_a22912864a1504f14748ad68164f67f88"><td class="memItemLeft"><a id="a22912864a1504f14748ad68164f67f88" name="a22912864a1504f14748ad68164f67f88"></a>
+using&#160;</td><td class="memItemRight"><b>quad_real</b> = boost::multiprecision::cpp_bin_float_100</td></tr>
+<tr class="memdesc:a22912864a1504f14748ad68164f67f88"><td class="mdescLeft">&#160;</td><td class="mdescRight">High-precision scalar type used when multiprecision support is enabled. <br /></td></tr>
+<tr class="memitem:aab6e8a35aacd5cbc3a173d3ed2965d83" id="r_aab6e8a35aacd5cbc3a173d3ed2965d83"><td class="memItemLeft"><a id="aab6e8a35aacd5cbc3a173d3ed2965d83" name="aab6e8a35aacd5cbc3a173d3ed2965d83"></a>
+using&#160;</td><td class="memItemRight"><b>Quadratic</b> = <a class="el" href="class_polynomial_roots_1_1_quadratic_t.html">QuadraticT</a>&lt;<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a>, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&gt;</td></tr>
+<tr class="memitem:ac422e4d69c8b17c04de799c25020eed4" id="r_ac422e4d69c8b17c04de799c25020eed4"><td class="memItemLeft"><a id="ac422e4d69c8b17c04de799c25020eed4" name="ac422e4d69c8b17c04de799c25020eed4"></a>
+using&#160;</td><td class="memItemRight"><b>QuadraticHQ</b> = <a class="el" href="class_polynomial_roots_1_1_quadratic_t.html">QuadraticT</a>&lt;<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&gt;</td></tr>
+<tr class="memitem:ac7fd0150bd54e230736c15885774e290" id="r_ac7fd0150bd54e230736c15885774e290"><td class="memItemLeft"><a id="ac7fd0150bd54e230736c15885774e290" name="ac7fd0150bd54e230736c15885774e290"></a>
+using&#160;</td><td class="memItemRight"><b>Cubic</b> = <a class="el" href="class_polynomial_roots_1_1_cubic_t.html">CubicT</a>&lt;<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a>, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&gt;</td></tr>
+<tr class="memitem:aee71f1b3be81fd5498c317daef87eea7" id="r_aee71f1b3be81fd5498c317daef87eea7"><td class="memItemLeft"><a id="aee71f1b3be81fd5498c317daef87eea7" name="aee71f1b3be81fd5498c317daef87eea7"></a>
+using&#160;</td><td class="memItemRight"><b>CubicHQ</b> = <a class="el" href="class_polynomial_roots_1_1_cubic_t.html">CubicT</a>&lt;<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&gt;</td></tr>
+<tr class="memitem:adb20a2e55b34daf26a2f0c237546db6b" id="r_adb20a2e55b34daf26a2f0c237546db6b"><td class="memItemLeft"><a id="adb20a2e55b34daf26a2f0c237546db6b" name="adb20a2e55b34daf26a2f0c237546db6b"></a>
+using&#160;</td><td class="memItemRight"><b>Quartic</b> = <a class="el" href="class_polynomial_roots_1_1_quartic_t.html">QuarticT</a>&lt;<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a>, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&gt;</td></tr>
+<tr class="memitem:aad4433be4f103688b74c7fc08805197c" id="r_aad4433be4f103688b74c7fc08805197c"><td class="memItemLeft"><a id="aad4433be4f103688b74c7fc08805197c" name="aad4433be4f103688b74c7fc08805197c"></a>
+using&#160;</td><td class="memItemRight"><b>QuarticHQ</b> = <a class="el" href="class_polynomial_roots_1_1_quartic_t.html">QuarticT</a>&lt;<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&gt;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a53e1ea0ad565b5ac2d6e2e9554d2c384" id="r_a53e1ea0ad565b5ac2d6e2e9554d2c384"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384">RootsError</a> : int { <br />
+&#160;&#160;<a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384ad0749aaba8b833466dfcbb0428e4f89c">SUCCESS</a> = 0
+, <a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384ad1b9e159108df91a9bab14ce1f41bcf8">DEGREE_TOO_SMALL</a> = -1
+, <a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384ae546b663ea841bb502b2c76dac308e59">LEADING_ZERO</a> = -2
+, <a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384a7fc0ddc93a5180e809d11b9f616f7a5b">DEGREE_TOO_LARGE</a> = -3
+, <br />
+&#160;&#160;<a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384a9d38ad8c999d1862b33733e77675e8c7">NO_CONVERGENCE</a> = -4
+<br />
+ }</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:add6a01a1e991a07c74736c1cb318c247" id="r_add6a01a1e991a07c74736c1cb318c247"><td class="memTemplParams" colspan="2"><a id="add6a01a1e991a07c74736c1cb318c247" name="add6a01a1e991a07c74736c1cb318c247"></a>
+template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:add6a01a1e991a07c74736c1cb318c247 template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><b>one_third</b> ()</td></tr>
+<tr class="memitem:aba56f7f59def7bb5e51a1a2bf956cbb6" id="r_aba56f7f59def7bb5e51a1a2bf956cbb6"><td class="memTemplParams" colspan="2"><a id="aba56f7f59def7bb5e51a1a2bf956cbb6" name="aba56f7f59def7bb5e51a1a2bf956cbb6"></a>
+template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:aba56f7f59def7bb5e51a1a2bf956cbb6 template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><b>one_27th</b> ()</td></tr>
+<tr class="memitem:a97d897559c2fd6a0b629c9f8e019dba7" id="r_a97d897559c2fd6a0b629c9f8e019dba7"><td class="memTemplParams" colspan="2"><a id="a97d897559c2fd6a0b629c9f8e019dba7" name="a97d897559c2fd6a0b629c9f8e019dba7"></a>
+template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:a97d897559c2fd6a0b629c9f8e019dba7 template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><b>two_27th</b> ()</td></tr>
+<tr class="memitem:aa7ee7f58600eebaa8b2e57d93b4eae1b" id="r_aa7ee7f58600eebaa8b2e57d93b4eae1b"><td class="memItemLeft"><a id="aa7ee7f58600eebaa8b2e57d93b4eae1b" name="aa7ee7f58600eebaa8b2e57d93b4eae1b"></a>
+<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>operator+</b> (<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;a, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:aa7ee7f58600eebaa8b2e57d93b4eae1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the sum of two standard-precision complex values. <br /></td></tr>
+<tr class="memitem:ae96dd624721475ac37def29314493d54" id="r_ae96dd624721475ac37def29314493d54"><td class="memItemLeft"><a id="ae96dd624721475ac37def29314493d54" name="ae96dd624721475ac37def29314493d54"></a>
+<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>operator+</b> (<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;a, <a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> b)</td></tr>
+<tr class="memdesc:ae96dd624721475ac37def29314493d54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the sum of a standard-precision complex value and a real scalar. <br /></td></tr>
+<tr class="memitem:adc480bafa9122e65bfb4cfab27df76f4" id="r_adc480bafa9122e65bfb4cfab27df76f4"><td class="memItemLeft"><a id="adc480bafa9122e65bfb4cfab27df76f4" name="adc480bafa9122e65bfb4cfab27df76f4"></a>
+<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>operator+</b> (<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> a, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:adc480bafa9122e65bfb4cfab27df76f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the sum of a real scalar and a standard-precision complex value. <br /></td></tr>
+<tr class="memitem:af2387faf90df9b0c698317a25fc18d85" id="r_af2387faf90df9b0c698317a25fc18d85"><td class="memItemLeft"><a id="af2387faf90df9b0c698317a25fc18d85" name="af2387faf90df9b0c698317a25fc18d85"></a>
+<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>operator-</b> (<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;a, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:af2387faf90df9b0c698317a25fc18d85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the difference of two standard-precision complex values. <br /></td></tr>
+<tr class="memitem:a32c2df4b64fed734fe9b8aa352dba6c6" id="r_a32c2df4b64fed734fe9b8aa352dba6c6"><td class="memItemLeft"><a id="a32c2df4b64fed734fe9b8aa352dba6c6" name="a32c2df4b64fed734fe9b8aa352dba6c6"></a>
+<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>operator-</b> (<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;a, <a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> b)</td></tr>
+<tr class="memdesc:a32c2df4b64fed734fe9b8aa352dba6c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the difference between a standard-precision complex value and a real scalar. <br /></td></tr>
+<tr class="memitem:abd4eee42d744b7c1f9af66eefedd7592" id="r_abd4eee42d744b7c1f9af66eefedd7592"><td class="memItemLeft"><a id="abd4eee42d744b7c1f9af66eefedd7592" name="abd4eee42d744b7c1f9af66eefedd7592"></a>
+<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>operator-</b> (<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> a, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:abd4eee42d744b7c1f9af66eefedd7592"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the difference between a real scalar and a standard-precision complex value. <br /></td></tr>
+<tr class="memitem:a1fdfdeab9d725bf37eca83e0afbc08cd" id="r_a1fdfdeab9d725bf37eca83e0afbc08cd"><td class="memItemLeft"><a id="a1fdfdeab9d725bf37eca83e0afbc08cd" name="a1fdfdeab9d725bf37eca83e0afbc08cd"></a>
+<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>operator-</b> (<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;a)</td></tr>
+<tr class="memdesc:a1fdfdeab9d725bf37eca83e0afbc08cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the additive inverse of a standard-precision complex value. <br /></td></tr>
+<tr class="memitem:a0ddf641fdfdfe919dc76327cb7f8feda" id="r_a0ddf641fdfdfe919dc76327cb7f8feda"><td class="memItemLeft"><a id="a0ddf641fdfdfe919dc76327cb7f8feda" name="a0ddf641fdfdfe919dc76327cb7f8feda"></a>
+<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>operator*</b> (<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;a, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:a0ddf641fdfdfe919dc76327cb7f8feda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the product of two standard-precision complex values. <br /></td></tr>
+<tr class="memitem:accfb9d3a1ce6ef20da8d96d0d881be99" id="r_accfb9d3a1ce6ef20da8d96d0d881be99"><td class="memItemLeft"><a id="accfb9d3a1ce6ef20da8d96d0d881be99" name="accfb9d3a1ce6ef20da8d96d0d881be99"></a>
+<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>operator*</b> (<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;a, <a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> b)</td></tr>
+<tr class="memdesc:accfb9d3a1ce6ef20da8d96d0d881be99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the product of a standard-precision complex value and a real scalar. <br /></td></tr>
+<tr class="memitem:a69b5dbfd77996d3744d976282cf0564c" id="r_a69b5dbfd77996d3744d976282cf0564c"><td class="memItemLeft"><a id="a69b5dbfd77996d3744d976282cf0564c" name="a69b5dbfd77996d3744d976282cf0564c"></a>
+<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>operator*</b> (<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> a, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:a69b5dbfd77996d3744d976282cf0564c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the product of a real scalar and a standard-precision complex value. <br /></td></tr>
+<tr class="memitem:ab594357603e2e59fadb2dcb20188e0f9" id="r_ab594357603e2e59fadb2dcb20188e0f9"><td class="memItemLeft"><a id="ab594357603e2e59fadb2dcb20188e0f9" name="ab594357603e2e59fadb2dcb20188e0f9"></a>
+<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>operator/</b> (<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;a, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:ab594357603e2e59fadb2dcb20188e0f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the quotient of two standard-precision complex values. <br /></td></tr>
+<tr class="memitem:a8dbe5024e879765065d50fdfbb8486d7" id="r_a8dbe5024e879765065d50fdfbb8486d7"><td class="memItemLeft"><a id="a8dbe5024e879765065d50fdfbb8486d7" name="a8dbe5024e879765065d50fdfbb8486d7"></a>
+<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>operator/</b> (<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;a, <a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> b)</td></tr>
+<tr class="memdesc:a8dbe5024e879765065d50fdfbb8486d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the quotient of a standard-precision complex value and a real scalar. <br /></td></tr>
+<tr class="memitem:a48cb08068b989669a47dca3f8a8bf082" id="r_a48cb08068b989669a47dca3f8a8bf082"><td class="memItemLeft"><a id="a48cb08068b989669a47dca3f8a8bf082" name="a48cb08068b989669a47dca3f8a8bf082"></a>
+<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>operator/</b> (<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> a, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:a48cb08068b989669a47dca3f8a8bf082"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the quotient of a real scalar and a standard-precision complex value. <br /></td></tr>
+<tr class="memitem:aec4dc959314b706308eda5e5890ae548" id="r_aec4dc959314b706308eda5e5890ae548"><td class="memItemLeft"><a id="aec4dc959314b706308eda5e5890ae548" name="aec4dc959314b706308eda5e5890ae548"></a>
+<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>operator+</b> (<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;a, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:aec4dc959314b706308eda5e5890ae548"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the sum of two high-precision complex values. <br /></td></tr>
+<tr class="memitem:a346e6995a7b21a78392f2f5e0747b3f4" id="r_a346e6995a7b21a78392f2f5e0747b3f4"><td class="memItemLeft"><a id="a346e6995a7b21a78392f2f5e0747b3f4" name="a346e6995a7b21a78392f2f5e0747b3f4"></a>
+<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>operator+</b> (<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;a, <a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;b)</td></tr>
+<tr class="memdesc:a346e6995a7b21a78392f2f5e0747b3f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the sum of a high-precision complex value and a real scalar. <br /></td></tr>
+<tr class="memitem:a158519b2fd0e8b02c852c1bab0a12ae6" id="r_a158519b2fd0e8b02c852c1bab0a12ae6"><td class="memItemLeft"><a id="a158519b2fd0e8b02c852c1bab0a12ae6" name="a158519b2fd0e8b02c852c1bab0a12ae6"></a>
+<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>operator+</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;a, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:a158519b2fd0e8b02c852c1bab0a12ae6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the sum of a real scalar and a high-precision complex value. <br /></td></tr>
+<tr class="memitem:a32429878b7d15650c12472863b9363ef" id="r_a32429878b7d15650c12472863b9363ef"><td class="memItemLeft"><a id="a32429878b7d15650c12472863b9363ef" name="a32429878b7d15650c12472863b9363ef"></a>
+<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>operator-</b> (<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;a, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:a32429878b7d15650c12472863b9363ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the difference of two high-precision complex values. <br /></td></tr>
+<tr class="memitem:a9dde4fdb222ed983da48fb6c839e782e" id="r_a9dde4fdb222ed983da48fb6c839e782e"><td class="memItemLeft"><a id="a9dde4fdb222ed983da48fb6c839e782e" name="a9dde4fdb222ed983da48fb6c839e782e"></a>
+<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>operator-</b> (<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;a, <a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;b)</td></tr>
+<tr class="memdesc:a9dde4fdb222ed983da48fb6c839e782e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the difference between a high-precision complex value and a real scalar. <br /></td></tr>
+<tr class="memitem:aab23a25cdd118da654ca0c219d9021b8" id="r_aab23a25cdd118da654ca0c219d9021b8"><td class="memItemLeft"><a id="aab23a25cdd118da654ca0c219d9021b8" name="aab23a25cdd118da654ca0c219d9021b8"></a>
+<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>operator-</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;a, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:aab23a25cdd118da654ca0c219d9021b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the difference between a real scalar and a high-precision complex value. <br /></td></tr>
+<tr class="memitem:ad4530ee4f17876f994b4206aec3cb3db" id="r_ad4530ee4f17876f994b4206aec3cb3db"><td class="memItemLeft"><a id="ad4530ee4f17876f994b4206aec3cb3db" name="ad4530ee4f17876f994b4206aec3cb3db"></a>
+<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>operator-</b> (<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;a)</td></tr>
+<tr class="memdesc:ad4530ee4f17876f994b4206aec3cb3db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the additive inverse of a high-precision complex value. <br /></td></tr>
+<tr class="memitem:a76eeda0d8fdde224342659323a2d94cb" id="r_a76eeda0d8fdde224342659323a2d94cb"><td class="memItemLeft"><a id="a76eeda0d8fdde224342659323a2d94cb" name="a76eeda0d8fdde224342659323a2d94cb"></a>
+<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>operator*</b> (<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;a, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:a76eeda0d8fdde224342659323a2d94cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the product of two high-precision complex values. <br /></td></tr>
+<tr class="memitem:a2e796905b22fb703d3bf8f76efe06c51" id="r_a2e796905b22fb703d3bf8f76efe06c51"><td class="memItemLeft"><a id="a2e796905b22fb703d3bf8f76efe06c51" name="a2e796905b22fb703d3bf8f76efe06c51"></a>
+<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>operator*</b> (<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;a, <a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;b)</td></tr>
+<tr class="memdesc:a2e796905b22fb703d3bf8f76efe06c51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the product of a high-precision complex value and a real scalar. <br /></td></tr>
+<tr class="memitem:a77f992830469141ff56db57cee0f5630" id="r_a77f992830469141ff56db57cee0f5630"><td class="memItemLeft"><a id="a77f992830469141ff56db57cee0f5630" name="a77f992830469141ff56db57cee0f5630"></a>
+<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>operator*</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;a, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:a77f992830469141ff56db57cee0f5630"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the product of a real scalar and a high-precision complex value. <br /></td></tr>
+<tr class="memitem:a6076d87d0d3efec8b247499caec5b0f3" id="r_a6076d87d0d3efec8b247499caec5b0f3"><td class="memItemLeft"><a id="a6076d87d0d3efec8b247499caec5b0f3" name="a6076d87d0d3efec8b247499caec5b0f3"></a>
+<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>operator/</b> (<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;a, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:a6076d87d0d3efec8b247499caec5b0f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the quotient of two high-precision complex values. <br /></td></tr>
+<tr class="memitem:a8392f66631b296d255c5582f74ad38e5" id="r_a8392f66631b296d255c5582f74ad38e5"><td class="memItemLeft"><a id="a8392f66631b296d255c5582f74ad38e5" name="a8392f66631b296d255c5582f74ad38e5"></a>
+<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>operator/</b> (<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;a, <a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;b)</td></tr>
+<tr class="memdesc:a8392f66631b296d255c5582f74ad38e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the quotient of a high-precision complex value and a real scalar. <br /></td></tr>
+<tr class="memitem:ac621c8fa23b961da7cf3c33d2dd76a46" id="r_ac621c8fa23b961da7cf3c33d2dd76a46"><td class="memItemLeft"><a id="ac621c8fa23b961da7cf3c33d2dd76a46" name="ac621c8fa23b961da7cf3c33d2dd76a46"></a>
+<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>operator/</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;a, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;b)</td></tr>
+<tr class="memdesc:ac621c8fa23b961da7cf3c33d2dd76a46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the quotient of a real scalar and a high-precision complex value. <br /></td></tr>
+<tr class="memitem:a83576476f5dbf58686a2209360a4d8f5" id="r_a83576476f5dbf58686a2209360a4d8f5"><td class="memItemLeft"><a id="a83576476f5dbf58686a2209360a4d8f5" name="a83576476f5dbf58686a2209360a4d8f5"></a>
+<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>&#160;</td><td class="memItemRight"><b>sqrt</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;value)</td></tr>
+<tr class="memitem:a2e6f1f0dc533e3c87f4f03cffd82561b" id="r_a2e6f1f0dc533e3c87f4f03cffd82561b"><td class="memItemLeft"><a id="a2e6f1f0dc533e3c87f4f03cffd82561b" name="a2e6f1f0dc533e3c87f4f03cffd82561b"></a>
+<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>&#160;</td><td class="memItemRight"><b>cbrt</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;value)</td></tr>
+<tr class="memitem:ac4a7e4ef7dcb7db458f7561893132c86" id="r_ac4a7e4ef7dcb7db458f7561893132c86"><td class="memItemLeft"><a id="ac4a7e4ef7dcb7db458f7561893132c86" name="ac4a7e4ef7dcb7db458f7561893132c86"></a>
+<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>&#160;</td><td class="memItemRight"><b>abs2</b> (<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;value)</td></tr>
+<tr class="memitem:a97e0c9ef54beb5a03e5330c4667ee9a9" id="r_a97e0c9ef54beb5a03e5330c4667ee9a9"><td class="memItemLeft"><a id="a97e0c9ef54beb5a03e5330c4667ee9a9" name="a97e0c9ef54beb5a03e5330c4667ee9a9"></a>
+<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>&#160;</td><td class="memItemRight"><b>hypot</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;x, <a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;y)</td></tr>
+<tr class="memitem:a302a87414ccc24d1e18a325dff7b4f6b" id="r_a302a87414ccc24d1e18a325dff7b4f6b"><td class="memItemLeft"><a id="a302a87414ccc24d1e18a325dff7b4f6b" name="a302a87414ccc24d1e18a325dff7b4f6b"></a>
+<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>&#160;</td><td class="memItemRight"><b>abs</b> (<a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;value)</td></tr>
+<tr class="memitem:a2f06520831f8d714cb1c9e4ef517cbbd" id="r_a2f06520831f8d714cb1c9e4ef517cbbd"><td class="memItemLeft"><a id="a2f06520831f8d714cb1c9e4ef517cbbd" name="a2f06520831f8d714cb1c9e4ef517cbbd"></a>
+<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a>&#160;</td><td class="memItemRight"><b>abs</b> (<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;value)</td></tr>
+<tr class="memitem:ad194dbeefce01ecc863e7f3366e84e7c" id="r_ad194dbeefce01ecc863e7f3366e84e7c"><td class="memItemLeft"><a id="ad194dbeefce01ecc863e7f3366e84e7c" name="ad194dbeefce01ecc863e7f3366e84e7c"></a>
+<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a>&#160;</td><td class="memItemRight"><b>abs2</b> (<a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;value)</td></tr>
+<tr class="memitem:ab823df2d734d8cb943e2695aebe7b2cf" id="r_ab823df2d734d8cb943e2695aebe7b2cf"><td class="memItemLeft"><a id="ab823df2d734d8cb943e2695aebe7b2cf" name="ab823df2d734d8cb943e2695aebe7b2cf"></a>
+char const *&#160;</td><td class="memItemRight"><b>to_string</b> (<a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384">RootsError</a> e)</td></tr>
+<tr class="memdesc:ab823df2d734d8cb943e2695aebe7b2cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a human readable description of a <span class="tt"><a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384">RootsError</a></span> value. <br /></td></tr>
+<tr class="memitem:a745d0a648d13e6ce1e5822e71599a0d4" id="r_a745d0a648d13e6ce1e5822e71599a0d4"><td class="memItemLeft"><a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384">RootsError</a>&#160;</td><td class="memItemRight"><a class="el" href="#a745d0a648d13e6ce1e5822e71599a0d4">jenkins_traub_roots</a> (<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> const *op, <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> *zeror, <a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> *zeroi)</td></tr>
+<tr class="memitem:a09e5e5b67e7b2abe84bcffb44b02adec" id="r_a09e5e5b67e7b2abe84bcffb44b02adec"><td class="memItemLeft"><a id="a09e5e5b67e7b2abe84bcffb44b02adec" name="a09e5e5b67e7b2abe84bcffb44b02adec"></a>
+template&lt;&gt; </td></tr>
+<tr class="memitem:a09e5e5b67e7b2abe84bcffb44b02adec template"><td class="memItemLeft"><a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a>&#160;</td><td class="memItemRight"><b>machine_eps&lt; real_type &gt;</b> ()</td></tr>
+<tr class="memitem:a637ddbdca919caa225621b063223567f" id="r_a637ddbdca919caa225621b063223567f"><td class="memItemLeft"><a id="a637ddbdca919caa225621b063223567f" name="a637ddbdca919caa225621b063223567f"></a>
+template&lt;&gt; </td></tr>
+<tr class="memitem:a637ddbdca919caa225621b063223567f template"><td class="memItemLeft"><a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>&#160;</td><td class="memItemRight"><b>machine_eps&lt; quad_real &gt;</b> ()</td></tr>
+<tr class="memitem:a8b8963a7552b03f5765df3e34e4e22bb" id="r_a8b8963a7552b03f5765df3e34e4e22bb"><td class="memItemLeft"><a id="a8b8963a7552b03f5765df3e34e4e22bb" name="a8b8963a7552b03f5765df3e34e4e22bb"></a>
+template&lt;&gt; </td></tr>
+<tr class="memitem:a8b8963a7552b03f5765df3e34e4e22bb template"><td class="memItemLeft"><a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a>&#160;</td><td class="memItemRight"><b>residual_tolerance&lt; real_type &gt;</b> ()</td></tr>
+<tr class="memitem:a40d45cb639d7e60578cc05615116b6e5" id="r_a40d45cb639d7e60578cc05615116b6e5"><td class="memItemLeft"><a id="a40d45cb639d7e60578cc05615116b6e5" name="a40d45cb639d7e60578cc05615116b6e5"></a>
+template&lt;&gt; </td></tr>
+<tr class="memitem:a40d45cb639d7e60578cc05615116b6e5 template"><td class="memItemLeft"><a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>&#160;</td><td class="memItemRight"><b>residual_tolerance&lt; quad_real &gt;</b> ()</td></tr>
+<tr class="memitem:a6b9f9316f47e81d4ec57fe184bc05fe6" id="r_a6b9f9316f47e81d4ec57fe184bc05fe6"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:a6b9f9316f47e81d4ec57fe184bc05fe6 template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><a class="el" href="#a6b9f9316f47e81d4ec57fe184bc05fe6">eval_poly</a> (T_real const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, T_real const &amp;x)</td></tr>
+<tr class="memitem:a72b70e7b737700779ca7ab74c667d278" id="r_a72b70e7b737700779ca7ab74c667d278"><td class="memItemLeft"><a id="a72b70e7b737700779ca7ab74c667d278" name="a72b70e7b737700779ca7ab74c667d278"></a>
+template double&#160;</td><td class="memItemRight"><b>eval_poly</b> (double const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, double const &amp;x)</td></tr>
+<tr class="memitem:a16233ef955410498b15a9123df4b4580" id="r_a16233ef955410498b15a9123df4b4580"><td class="memItemLeft"><a id="a16233ef955410498b15a9123df4b4580" name="a16233ef955410498b15a9123df4b4580"></a>
+template <a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>&#160;</td><td class="memItemRight"><b>eval_poly</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;x)</td></tr>
+<tr class="memitem:ac49c59ce6e12864744f772f89a2771ba" id="r_ac49c59ce6e12864744f772f89a2771ba"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:ac49c59ce6e12864744f772f89a2771ba template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac49c59ce6e12864744f772f89a2771ba">eval_poly_Dpoly</a> (T_real const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, T_real const &amp;x, T_real &amp;p, T_real &amp;dp)</td></tr>
+<tr class="memitem:a006dbff565ee0ab9468a8c002592b2f9" id="r_a006dbff565ee0ab9468a8c002592b2f9"><td class="memItemLeft"><a id="a006dbff565ee0ab9468a8c002592b2f9" name="a006dbff565ee0ab9468a8c002592b2f9"></a>
+template void&#160;</td><td class="memItemRight"><b>eval_poly_Dpoly</b> (double const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, double const &amp;x, double &amp;p, double &amp;dp)</td></tr>
+<tr class="memitem:a31481ece55d0b4b8ae9bb688b692e5dc" id="r_a31481ece55d0b4b8ae9bb688b692e5dc"><td class="memItemLeft"><a id="a31481ece55d0b4b8ae9bb688b692e5dc" name="a31481ece55d0b4b8ae9bb688b692e5dc"></a>
+template void&#160;</td><td class="memItemRight"><b>eval_poly_Dpoly</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const &amp;x, <a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> &amp;p, <a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> &amp;dp)</td></tr>
+<tr class="memitem:ac2b5bb76413d8bd4367c3557407e1814" id="r_ac2b5bb76413d8bd4367c3557407e1814"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:ac2b5bb76413d8bd4367c3557407e1814 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac2b5bb76413d8bd4367c3557407e1814">Newton_step</a> (T_real const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, T_real &amp;x)</td></tr>
+<tr class="memitem:abdd2e81dec51351d0e982897dd089c35" id="r_abdd2e81dec51351d0e982897dd089c35"><td class="memItemLeft"><a id="abdd2e81dec51351d0e982897dd089c35" name="abdd2e81dec51351d0e982897dd089c35"></a>
+template bool&#160;</td><td class="memItemRight"><b>Newton_step</b> (double const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, double &amp;x)</td></tr>
+<tr class="memitem:a3aa6687512dae5d44339c7f2bbea7bcd" id="r_a3aa6687512dae5d44339c7f2bbea7bcd"><td class="memItemLeft"><a id="a3aa6687512dae5d44339c7f2bbea7bcd" name="a3aa6687512dae5d44339c7f2bbea7bcd"></a>
+template bool&#160;</td><td class="memItemRight"><b>Newton_step</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> &amp;x)</td></tr>
+<tr class="memitem:a2376cbf38a4f59284b10cc588a82e3f3" id="r_a2376cbf38a4f59284b10cc588a82e3f3"><td class="memTemplParams" colspan="2">template&lt;typename T_real, typename T_complex&gt; </td></tr>
+<tr class="memitem:a2376cbf38a4f59284b10cc588a82e3f3 template"><td class="memItemLeft">T_complex&#160;</td><td class="memItemRight"><a class="el" href="#a2376cbf38a4f59284b10cc588a82e3f3">eval_poly_complex</a> (T_real const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, T_complex const &amp;x)</td></tr>
+<tr class="memitem:ab724f094033ab42976e48175bc5fbc8c" id="r_ab724f094033ab42976e48175bc5fbc8c"><td class="memItemLeft"><a id="ab724f094033ab42976e48175bc5fbc8c" name="ab724f094033ab42976e48175bc5fbc8c"></a>
+template <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a>&#160;</td><td class="memItemRight"><b>eval_poly_complex</b> (<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;x)</td></tr>
+<tr class="memitem:a495863f2ce31e1bc6c36dfc0d1fe7ad0" id="r_a495863f2ce31e1bc6c36dfc0d1fe7ad0"><td class="memItemLeft"><a id="a495863f2ce31e1bc6c36dfc0d1fe7ad0" name="a495863f2ce31e1bc6c36dfc0d1fe7ad0"></a>
+template <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a>&#160;</td><td class="memItemRight"><b>eval_poly_complex</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;x)</td></tr>
+<tr class="memitem:a5572e87ba6042f3b7d00a6863eeb080e" id="r_a5572e87ba6042f3b7d00a6863eeb080e"><td class="memTemplParams" colspan="2">template&lt;typename T_real, typename T_complex&gt; </td></tr>
+<tr class="memitem:a5572e87ba6042f3b7d00a6863eeb080e template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><a class="el" href="#a5572e87ba6042f3b7d00a6863eeb080e">root_backward_error</a> (T_real const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, T_complex const &amp;x)</td></tr>
+<tr class="memitem:a4c17eac1102e294977bc60c8c9e5cd61" id="r_a4c17eac1102e294977bc60c8c9e5cd61"><td class="memItemLeft"><a id="a4c17eac1102e294977bc60c8c9e5cd61" name="a4c17eac1102e294977bc60c8c9e5cd61"></a>
+template <a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a>&#160;</td><td class="memItemRight"><b>root_backward_error</b> (<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;x)</td></tr>
+<tr class="memitem:add9dfdef171b03061940b15c0da2b7b7" id="r_add9dfdef171b03061940b15c0da2b7b7"><td class="memItemLeft"><a id="add9dfdef171b03061940b15c0da2b7b7" name="add9dfdef171b03061940b15c0da2b7b7"></a>
+template <a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>&#160;</td><td class="memItemRight"><b>root_backward_error</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;x)</td></tr>
+<tr class="memitem:a13059be72aa0f3777b755532f635d836" id="r_a13059be72aa0f3777b755532f635d836"><td class="memTemplParams" colspan="2">template&lt;typename T_real, typename T_complex&gt; </td></tr>
+<tr class="memitem:a13059be72aa0f3777b755532f635d836 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a13059be72aa0f3777b755532f635d836">is_multiple_root</a> (T_real const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const multiplicity, T_complex const &amp;centre)</td></tr>
+<tr class="memitem:ab94a20c951601363d65a8303a4bea50a" id="r_ab94a20c951601363d65a8303a4bea50a"><td class="memItemLeft"><a id="ab94a20c951601363d65a8303a4bea50a" name="ab94a20c951601363d65a8303a4bea50a"></a>
+template bool&#160;</td><td class="memItemRight"><b>is_multiple_root&lt; real_type, real_complex &gt;</b> (<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const multiplicity, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;centre)</td></tr>
+<tr class="memitem:ad8ca4e41dd274e972c1819fc9d6f2c0b" id="r_ad8ca4e41dd274e972c1819fc9d6f2c0b"><td class="memItemLeft"><a id="ad8ca4e41dd274e972c1819fc9d6f2c0b" name="ad8ca4e41dd274e972c1819fc9d6f2c0b"></a>
+template bool&#160;</td><td class="memItemRight"><b>is_multiple_root&lt; quad_real, quad_complex &gt;</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const multiplicity, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;centre)</td></tr>
+<tr class="memitem:acaf029c3e46039914ddf37d752e36352" id="r_acaf029c3e46039914ddf37d752e36352"><td class="memTemplParams" colspan="2">template&lt;typename T_real, typename T_complex&gt; </td></tr>
+<tr class="memitem:acaf029c3e46039914ddf37d752e36352 template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><a class="el" href="#acaf029c3e46039914ddf37d752e36352">multiple_root_separation</a> (T_real const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const multiplicity, T_complex const &amp;centre)</td></tr>
+<tr class="memitem:ac2e58c4204567bf939e8f2a6b3c13f3a" id="r_ac2e58c4204567bf939e8f2a6b3c13f3a"><td class="memItemLeft"><a id="ac2e58c4204567bf939e8f2a6b3c13f3a" name="ac2e58c4204567bf939e8f2a6b3c13f3a"></a>
+template <a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a>&#160;</td><td class="memItemRight"><b>multiple_root_separation&lt; real_type, real_complex &gt;</b> (<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const multiplicity, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const &amp;centre)</td></tr>
+<tr class="memitem:a33b93992fa944cc71fa0918e0bc8b655" id="r_a33b93992fa944cc71fa0918e0bc8b655"><td class="memItemLeft"><a id="a33b93992fa944cc71fa0918e0bc8b655" name="a33b93992fa944cc71fa0918e0bc8b655"></a>
+template <a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>&#160;</td><td class="memItemRight"><b>multiple_root_separation&lt; quad_real, quad_complex &gt;</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const multiplicity, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const &amp;centre)</td></tr>
+<tr class="memitem:a5b4410080ead49590f043735b628f696" id="r_a5b4410080ead49590f043735b628f696"><td class="memTemplParams" colspan="2">template&lt;typename T_real, typename T_complex&gt; </td></tr>
+<tr class="memitem:a5b4410080ead49590f043735b628f696 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5b4410080ead49590f043735b628f696">root_multiplicities</a> (T_real const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, T_complex const roots[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const n, <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> mult[])</td></tr>
+<tr class="memitem:a48ee3964d3bb51b56eb59e9bc5c62459" id="r_a48ee3964d3bb51b56eb59e9bc5c62459"><td class="memItemLeft"><a id="a48ee3964d3bb51b56eb59e9bc5c62459" name="a48ee3964d3bb51b56eb59e9bc5c62459"></a>
+template void&#160;</td><td class="memItemRight"><b>root_multiplicities&lt; real_type, real_complex &gt;</b> (<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="class_polynomial_roots_1_1real__complex.html">real_complex</a> const roots[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const n, <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> mult[])</td></tr>
+<tr class="memitem:a55356465bbe5dbdb0c629230e0f63b89" id="r_a55356465bbe5dbdb0c629230e0f63b89"><td class="memItemLeft"><a id="a55356465bbe5dbdb0c629230e0f63b89" name="a55356465bbe5dbdb0c629230e0f63b89"></a>
+template void&#160;</td><td class="memItemRight"><b>root_multiplicities&lt; quad_real, quad_complex &gt;</b> (<a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a> const op[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="class_polynomial_roots_1_1quad__complex.html">quad_complex</a> const roots[], <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const n, <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> mult[])</td></tr>
+<tr class="memitem:a8020f318db9a0ce275ef723771fe568b" id="r_a8020f318db9a0ce275ef723771fe568b"><td class="memItemLeft"><a id="a8020f318db9a0ce275ef723771fe568b" name="a8020f318db9a0ce275ef723771fe568b"></a>
+constexpr int&#160;</td><td class="memItemRight"><b>to_int</b> (<a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384">RootsError</a> const e)</td></tr>
+<tr class="memdesc:a8020f318db9a0ce275ef723771fe568b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a <span class="tt"><a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384">RootsError</a></span> to its integer representation. <br /></td></tr>
+<tr class="memitem:aa65c8c99e6ef82e5b75217a06ccb93e8" id="r_aa65c8c99e6ef82e5b75217a06ccb93e8"><td class="memTemplParams" colspan="2"><a id="aa65c8c99e6ef82e5b75217a06ccb93e8" name="aa65c8c99e6ef82e5b75217a06ccb93e8"></a>
+template&lt;typename... Args&gt; </td></tr>
+<tr class="memitem:aa65c8c99e6ef82e5b75217a06ccb93e8 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><b>root_assert</b> (bool cond, std::string_view fmt, Args &amp;&amp;... args)</td></tr>
+<tr class="memitem:ae8b6bd3149bb1e7fad708b25f0f01b67" id="r_ae8b6bd3149bb1e7fad708b25f0f01b67"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:ae8b6bd3149bb1e7fad708b25f0f01b67 template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><a class="el" href="#ae8b6bd3149bb1e7fad708b25f0f01b67">machine_eps</a> ()</td></tr>
+<tr class="memitem:ab12b9346c25392fdefe1a143f0c40e2d" id="r_ab12b9346c25392fdefe1a143f0c40e2d"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:ab12b9346c25392fdefe1a143f0c40e2d template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><a class="el" href="#ab12b9346c25392fdefe1a143f0c40e2d">residual_tolerance</a> ()</td></tr>
+<tr class="memitem:a09e5e5b67e7b2abe84bcffb44b02adec" id="r_a09e5e5b67e7b2abe84bcffb44b02adec"><td class="memItemLeft"><a id="a09e5e5b67e7b2abe84bcffb44b02adec" name="a09e5e5b67e7b2abe84bcffb44b02adec"></a>
+template&lt;&gt; </td></tr>
+<tr class="memitem:a09e5e5b67e7b2abe84bcffb44b02adec template"><td class="memItemLeft"><a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a>&#160;</td><td class="memItemRight"><b>machine_eps&lt; real_type &gt;</b> ()</td></tr>
+<tr class="memitem:a8b8963a7552b03f5765df3e34e4e22bb" id="r_a8b8963a7552b03f5765df3e34e4e22bb"><td class="memItemLeft"><a id="a8b8963a7552b03f5765df3e34e4e22bb" name="a8b8963a7552b03f5765df3e34e4e22bb"></a>
+template&lt;&gt; </td></tr>
+<tr class="memitem:a8b8963a7552b03f5765df3e34e4e22bb template"><td class="memItemLeft"><a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a>&#160;</td><td class="memItemRight"><b>residual_tolerance&lt; real_type &gt;</b> ()</td></tr>
+<tr class="memitem:a637ddbdca919caa225621b063223567f" id="r_a637ddbdca919caa225621b063223567f"><td class="memItemLeft"><a id="a637ddbdca919caa225621b063223567f" name="a637ddbdca919caa225621b063223567f"></a>
+template&lt;&gt; </td></tr>
+<tr class="memitem:a637ddbdca919caa225621b063223567f template"><td class="memItemLeft"><a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>&#160;</td><td class="memItemRight"><b>machine_eps&lt; quad_real &gt;</b> ()</td></tr>
+<tr class="memitem:a40d45cb639d7e60578cc05615116b6e5" id="r_a40d45cb639d7e60578cc05615116b6e5"><td class="memItemLeft"><a id="a40d45cb639d7e60578cc05615116b6e5" name="a40d45cb639d7e60578cc05615116b6e5"></a>
+template&lt;&gt; </td></tr>
+<tr class="memitem:a40d45cb639d7e60578cc05615116b6e5 template"><td class="memItemLeft"><a class="el" href="#a22912864a1504f14748ad68164f67f88">quad_real</a>&#160;</td><td class="memItemRight"><b>residual_tolerance&lt; quad_real &gt;</b> ()</td></tr>
+<tr class="memitem:a99658fed36f0cab118e3111fd7da7607" id="r_a99658fed36f0cab118e3111fd7da7607"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:a99658fed36f0cab118e3111fd7da7607 template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><a class="el" href="#a99658fed36f0cab118e3111fd7da7607">machepsiT</a> ()</td></tr>
+<tr class="memitem:a4b9c9d3aec264fce8527968798ddcd1b" id="r_a4b9c9d3aec264fce8527968798ddcd1b"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:a4b9c9d3aec264fce8527968798ddcd1b template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><a class="el" href="#a4b9c9d3aec264fce8527968798ddcd1b">toleranceT</a> ()</td></tr>
+<tr class="memitem:ae747ac0959883123b975aa558a4dde2c" id="r_ae747ac0959883123b975aa558a4dde2c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae747ac0959883123b975aa558a4dde2c">roots</a> (<a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> const *op, <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const Degree, <a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> *zeror, <a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> *zeroi)</td></tr>
+<tr class="memitem:acee7280db0a9a1778eca5dba562f51be" id="r_acee7280db0a9a1778eca5dba562f51be"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:acee7280db0a9a1778eca5dba562f51be template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><a class="el" href="#acee7280db0a9a1778eca5dba562f51be">eval_monic_cubic</a> (T_real const &amp;x, T_real const &amp;a, T_real const &amp;b, T_real const &amp;c)</td></tr>
+<tr class="memitem:a4b6aac9007b3659f4cb45b72740c3286" id="r_a4b6aac9007b3659f4cb45b72740c3286"><td class="memTemplParams" colspan="2"><a id="a4b6aac9007b3659f4cb45b72740c3286" name="a4b6aac9007b3659f4cb45b72740c3286"></a>
+template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:a4b6aac9007b3659f4cb45b72740c3286 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><b>eval_monic_cubic</b> (T_real const &amp;x, T_real const &amp;a, T_real const &amp;b, T_real const &amp;c, T_real &amp;p, T_real &amp;dp)</td></tr>
+<tr class="memdesc:a4b6aac9007b3659f4cb45b72740c3286"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate a monic cubic polynomial and its first derivative. <br /></td></tr>
+<tr class="memitem:af3dc00e0a5053a11c647ec5b69b55933" id="r_af3dc00e0a5053a11c647ec5b69b55933"><td class="memTemplParams" colspan="2"><a id="af3dc00e0a5053a11c647ec5b69b55933" name="af3dc00e0a5053a11c647ec5b69b55933"></a>
+template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:af3dc00e0a5053a11c647ec5b69b55933 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><b>eval_monic_cubic</b> (T_real const &amp;x, T_real const &amp;a, T_real const &amp;b, T_real const &amp;c, T_real &amp;p, T_real &amp;dp, T_real &amp;ddp)</td></tr>
+<tr class="memdesc:af3dc00e0a5053a11c647ec5b69b55933"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate a monic cubic polynomial and its first two derivatives. <br /></td></tr>
+<tr class="memitem:a2664fb301142ec7429b9ab6c250bbfac" id="r_a2664fb301142ec7429b9ab6c250bbfac"><td class="memTemplParams" colspan="2"><a id="a2664fb301142ec7429b9ab6c250bbfac" name="a2664fb301142ec7429b9ab6c250bbfac"></a>
+template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:a2664fb301142ec7429b9ab6c250bbfac template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><b>eval_monic_quartic</b> (T_real const &amp;x, T_real const &amp;a, T_real const &amp;b, T_real const &amp;c, T_real const &amp;d)</td></tr>
+<tr class="memdesc:a2664fb301142ec7429b9ab6c250bbfac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate a monic quartic polynomial. <br /></td></tr>
+<tr class="memitem:aeb0c5857cdcee34506faaca151901467" id="r_aeb0c5857cdcee34506faaca151901467"><td class="memTemplParams" colspan="2"><a id="aeb0c5857cdcee34506faaca151901467" name="aeb0c5857cdcee34506faaca151901467"></a>
+template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:aeb0c5857cdcee34506faaca151901467 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><b>eval_monic_quartic</b> (T_real const &amp;x, T_real const &amp;a, T_real const &amp;b, T_real const &amp;c, T_real const &amp;d, T_real &amp;p, T_real &amp;dp)</td></tr>
+<tr class="memdesc:aeb0c5857cdcee34506faaca151901467"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate a monic quartic polynomial and its first derivative. <br /></td></tr>
+<tr class="memitem:ae165c89c759e635ef62e24e644fd0559" id="r_ae165c89c759e635ef62e24e644fd0559"><td class="memTemplParams" colspan="2"><a id="ae165c89c759e635ef62e24e644fd0559" name="ae165c89c759e635ef62e24e644fd0559"></a>
+template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:ae165c89c759e635ef62e24e644fd0559 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><b>eval_monic_quartic</b> (T_real const &amp;x, T_real const &amp;a, T_real const &amp;b, T_real const &amp;c, T_real const &amp;d, T_real &amp;p, T_real &amp;dp, T_real &amp;ddp)</td></tr>
+<tr class="memdesc:ae165c89c759e635ef62e24e644fd0559"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate a monic quartic polynomial and its first two derivatives. <br /></td></tr>
+<tr class="memitem:ac8e6008bfe3cd33763533e189c2e0fcd" id="r_ac8e6008bfe3cd33763533e189c2e0fcd"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:ac8e6008bfe3cd33763533e189c2e0fcd template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><a class="el" href="#ac8e6008bfe3cd33763533e189c2e0fcd">evalMonicCubic</a> (T_real const &amp;x, T_real const &amp;a, T_real const &amp;b, T_real const &amp;c)</td></tr>
+<tr class="memitem:aafcd9ddad302242991173987c663860b" id="r_aafcd9ddad302242991173987c663860b"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:aafcd9ddad302242991173987c663860b template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aafcd9ddad302242991173987c663860b">evalMonicCubic</a> (T_real const &amp;x, T_real const &amp;a, T_real const &amp;b, T_real const &amp;c, T_real &amp;p, T_real &amp;dp)</td></tr>
+<tr class="memitem:a0d6a4fb76ecfe8c956b8c225506a04e2" id="r_a0d6a4fb76ecfe8c956b8c225506a04e2"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:a0d6a4fb76ecfe8c956b8c225506a04e2 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0d6a4fb76ecfe8c956b8c225506a04e2">evalMonicCubic</a> (T_real const &amp;x, T_real const &amp;a, T_real const &amp;b, T_real const &amp;c, T_real &amp;p, T_real &amp;dp, T_real &amp;ddp)</td></tr>
+<tr class="memitem:ae038874f5d89b0d0c26d3110507e0b63" id="r_ae038874f5d89b0d0c26d3110507e0b63"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:ae038874f5d89b0d0c26d3110507e0b63 template"><td class="memItemLeft">T_real&#160;</td><td class="memItemRight"><a class="el" href="#ae038874f5d89b0d0c26d3110507e0b63">evalMonicQuartic</a> (T_real const &amp;x, T_real const &amp;a, T_real const &amp;b, T_real const &amp;c, T_real const &amp;d)</td></tr>
+<tr class="memitem:a5cc4ce959a13edfde12baae278e03c71" id="r_a5cc4ce959a13edfde12baae278e03c71"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:a5cc4ce959a13edfde12baae278e03c71 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5cc4ce959a13edfde12baae278e03c71">evalMonicQuartic</a> (T_real const &amp;x, T_real const &amp;a, T_real const &amp;b, T_real const &amp;c, T_real const &amp;d, T_real &amp;p, T_real &amp;dp)</td></tr>
+<tr class="memitem:ab6961b9dc928154ab491ff655b487555" id="r_ab6961b9dc928154ab491ff655b487555"><td class="memTemplParams" colspan="2">template&lt;typename T_real&gt; </td></tr>
+<tr class="memitem:ab6961b9dc928154ab491ff655b487555 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab6961b9dc928154ab491ff655b487555">evalMonicQuartic</a> (T_real const &amp;x, T_real const &amp;a, T_real const &amp;b, T_real const &amp;c, T_real const &amp;d, T_real &amp;p, T_real &amp;dp, T_real &amp;ddp)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a67c31e822b0608aa370192905461808d" id="r_a67c31e822b0608aa370192905461808d"><td class="memItemLeft"><a id="a67c31e822b0608aa370192905461808d" name="a67c31e822b0608aa370192905461808d"></a>
+constexpr <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a>&#160;</td><td class="memItemRight"><b>max_degree</b> { 100 }</td></tr>
+<tr class="memdesc:a67c31e822b0608aa370192905461808d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum degree accepted by the Jenkins-Traub entry point. <br /></td></tr>
+<tr class="memitem:aab6620d3b25ac86e20d64d7d4d2e0696" id="r_aab6620d3b25ac86e20d64d7d4d2e0696"><td class="memItemLeft">constexpr <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#aab6620d3b25ac86e20d64d7d4d2e0696">MAXDEGREE</a> { <a class="el" href="#a67c31e822b0608aa370192905461808d">max_degree</a> }</td></tr>
+<tr class="memitem:ab5fa54b5fb73f50e4dc74c548df59008" id="r_ab5fa54b5fb73f50e4dc74c548df59008"><td class="memItemLeft">constexpr <a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab5fa54b5fb73f50e4dc74c548df59008">multiple_root_safety_factor</a> { 64 }</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Implementation of Flocke algorithm for roots of 3rd and 4th degree polynomials.</p>
+<p>There are 3 classed for 2nd, 3rd and 4th degree polynomial. An experimental translation to C++ of a C implementation of Jenkins&ndash;Traub algorithm is available.</p>
+<p><b>References</b></p>
+<ul>
+<li><b>N.Flocke</b> Algorithm 954: An Accurate and Efficient Cubic and Quartic Equation Solver for Physical Applications ACM TOMS, vol 41, n.4, 2015</li>
+<li><b>M.A. Jenkins and J.F.Traub</b> A Three-Stage Algorithm for Real Polynomials Using Quadratic Iteration SIAM Journal on Numerical Analysis Vol. 7, No.4 (Dec., 1970), pp.545-566 </li>
+</ul>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="a53e1ea0ad565b5ac2d6e2e9554d2c384" name="a53e1ea0ad565b5ac2d6e2e9554d2c384"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53e1ea0ad565b5ac2d6e2e9554d2c384">&#9670;&#160;</a></span>RootsError</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384">PolynomialRoots::RootsError</a> : int</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Error codes returned by <span class="tt"><a class="el" href="#a745d0a648d13e6ce1e5822e71599a0d4">jenkins_traub_roots()</a></span> (and by its <span class="tt"><a class="el" href="#ae747ac0959883123b975aa558a4dde2c">roots()</a></span> alias). </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a53e1ea0ad565b5ac2d6e2e9554d2c384ad0749aaba8b833466dfcbb0428e4f89c" name="a53e1ea0ad565b5ac2d6e2e9554d2c384ad0749aaba8b833466dfcbb0428e4f89c"></a>SUCCESS&#160;</td><td class="fielddoc"><p>all the roots have been computed </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a53e1ea0ad565b5ac2d6e2e9554d2c384ad1b9e159108df91a9bab14ce1f41bcf8" name="a53e1ea0ad565b5ac2d6e2e9554d2c384ad1b9e159108df91a9bab14ce1f41bcf8"></a>DEGREE_TOO_SMALL&#160;</td><td class="fielddoc"><p><span class="tt">Degree &lt; 1</span> </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a53e1ea0ad565b5ac2d6e2e9554d2c384ae546b663ea841bb502b2c76dac308e59" name="a53e1ea0ad565b5ac2d6e2e9554d2c384ae546b663ea841bb502b2c76dac308e59"></a>LEADING_ZERO&#160;</td><td class="fielddoc"><p>the leading coefficient is zero </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a53e1ea0ad565b5ac2d6e2e9554d2c384a7fc0ddc93a5180e809d11b9f616f7a5b" name="a53e1ea0ad565b5ac2d6e2e9554d2c384a7fc0ddc93a5180e809d11b9f616f7a5b"></a>DEGREE_TOO_LARGE&#160;</td><td class="fielddoc"><p><span class="tt">Degree &gt; <a class="el" href="#a67c31e822b0608aa370192905461808d" title="Maximum degree accepted by the Jenkins-Traub entry point.">max_degree</a></span> </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a53e1ea0ad565b5ac2d6e2e9554d2c384a9d38ad8c999d1862b33733e77675e8c7" name="a53e1ea0ad565b5ac2d6e2e9554d2c384a9d38ad8c999d1862b33733e77675e8c7"></a>NO_CONVERGENCE&#160;</td><td class="fielddoc"><p>the shift strategy did not converge </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="acee7280db0a9a1778eca5dba562f51be" name="acee7280db0a9a1778eca5dba562f51be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acee7280db0a9a1778eca5dba562f51be">&#9670;&#160;</a></span>eval_monic_cubic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T_real PolynomialRoots::eval_monic_cubic </td>
+          <td>(</td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Evaluate a monic cubic polynomial.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>evaluation point </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">a</td><td>coefficient of \( x^2 \) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>coefficient of \( x \) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">c</td><td>constant coefficient </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>value of \( x^3 + a x^2 + b x + c \) </dd></dl>
+
+</div>
+</div>
+<a id="a6b9f9316f47e81d4ec57fe184bc05fe6" name="a6b9f9316f47e81d4ec57fe184bc05fe6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b9f9316f47e81d4ec57fe184bc05fe6">&#9670;&#160;</a></span>eval_poly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T_real PolynomialRoots::eval_poly </td>
+          <td>(</td>
+          <td class="paramtype">T_real const</td>          <td class="paramname"><span class="paramname"><em>op</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a></td>          <td class="paramname"><span class="paramname"><em>Degree</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Evaluate a real polynomial at a real point with a numerically stable scheme.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">op</td><td>polynomial coefficients in descending powers, <span class="tt">op[0..Degree]</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">Degree</td><td>polynomial degree, must be <span class="tt">&gt;= 0</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>evaluation point </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>value of the polynomial at <code class="param">x</code> </dd></dl>
+
+</div>
+</div>
+<a id="a2376cbf38a4f59284b10cc588a82e3f3" name="a2376cbf38a4f59284b10cc588a82e3f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2376cbf38a4f59284b10cc588a82e3f3">&#9670;&#160;</a></span>eval_poly_complex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real, typename T_complex&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T_complex PolynomialRoots::eval_poly_complex </td>
+          <td>(</td>
+          <td class="paramtype">T_real const</td>          <td class="paramname"><span class="paramname"><em>op</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a></td>          <td class="paramname"><span class="paramname"><em>Degree</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_complex const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Evaluate a real polynomial at a complex point.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">op</td><td>polynomial coefficients in descending powers, <span class="tt">op[0..Degree]</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">Degree</td><td>polynomial degree, must be <span class="tt">&gt;= 0</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>complex evaluation point </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>value of the polynomial at <code class="param">x</code> </dd></dl>
+
+</div>
+</div>
+<a id="ac49c59ce6e12864744f772f89a2771ba" name="ac49c59ce6e12864744f772f89a2771ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac49c59ce6e12864744f772f89a2771ba">&#9670;&#160;</a></span>eval_poly_Dpoly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void PolynomialRoots::eval_poly_Dpoly </td>
+          <td>(</td>
+          <td class="paramtype">T_real const</td>          <td class="paramname"><span class="paramname"><em>op</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a></td>          <td class="paramname"><span class="paramname"><em>Degree</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real &amp;</td>          <td class="paramname"><span class="paramname"><em>dp</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Evaluate a real polynomial and its first derivative at a real point.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">op</td><td>polynomial coefficients in descending powers, <span class="tt">op[0..Degree]</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">Degree</td><td>polynomial degree, must be <span class="tt">&gt;= 0</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>evaluation point </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p</td><td>polynomial value at <code class="param">x</code> </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">dp</td><td>derivative value at <code class="param">x</code> </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac8e6008bfe3cd33763533e189c2e0fcd" name="ac8e6008bfe3cd33763533e189c2e0fcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8e6008bfe3cd33763533e189c2e0fcd">&#9670;&#160;</a></span>evalMonicCubic() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T_real PolynomialRoots::evalMonicCubic </td>
+          <td>(</td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000007">Deprecated</a></b></dt><dd>Use <span class="tt"><a class="el" href="#acee7280db0a9a1778eca5dba562f51be">eval_monic_cubic()</a></span>. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000008">Deprecated</a></b></dt><dd>use eval_monic_cubic</dd></dl>
+
+</div>
+</div>
+<a id="aafcd9ddad302242991173987c663860b" name="aafcd9ddad302242991173987c663860b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafcd9ddad302242991173987c663860b">&#9670;&#160;</a></span>evalMonicCubic() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PolynomialRoots::evalMonicCubic </td>
+          <td>(</td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real &amp;</td>          <td class="paramname"><span class="paramname"><em>dp</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000009">Deprecated</a></b></dt><dd>Use <span class="tt"><a class="el" href="#acee7280db0a9a1778eca5dba562f51be">eval_monic_cubic()</a></span>. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000010">Deprecated</a></b></dt><dd>use eval_monic_cubic</dd></dl>
+
+</div>
+</div>
+<a id="a0d6a4fb76ecfe8c956b8c225506a04e2" name="a0d6a4fb76ecfe8c956b8c225506a04e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d6a4fb76ecfe8c956b8c225506a04e2">&#9670;&#160;</a></span>evalMonicCubic() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PolynomialRoots::evalMonicCubic </td>
+          <td>(</td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real &amp;</td>          <td class="paramname"><span class="paramname"><em>dp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real &amp;</td>          <td class="paramname"><span class="paramname"><em>ddp</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000011">Deprecated</a></b></dt><dd>Use <span class="tt"><a class="el" href="#acee7280db0a9a1778eca5dba562f51be">eval_monic_cubic()</a></span>. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000012">Deprecated</a></b></dt><dd>use eval_monic_cubic</dd></dl>
+
+</div>
+</div>
+<a id="ae038874f5d89b0d0c26d3110507e0b63" name="ae038874f5d89b0d0c26d3110507e0b63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae038874f5d89b0d0c26d3110507e0b63">&#9670;&#160;</a></span>evalMonicQuartic() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T_real PolynomialRoots::evalMonicQuartic </td>
+          <td>(</td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>d</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000013">Deprecated</a></b></dt><dd>Use <span class="tt"><a class="el" href="#a2664fb301142ec7429b9ab6c250bbfac" title="Evaluate a monic quartic polynomial.">eval_monic_quartic()</a></span>. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000014">Deprecated</a></b></dt><dd>use eval_monic_quartic</dd></dl>
+
+</div>
+</div>
+<a id="a5cc4ce959a13edfde12baae278e03c71" name="a5cc4ce959a13edfde12baae278e03c71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cc4ce959a13edfde12baae278e03c71">&#9670;&#160;</a></span>evalMonicQuartic() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PolynomialRoots::evalMonicQuartic </td>
+          <td>(</td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real &amp;</td>          <td class="paramname"><span class="paramname"><em>dp</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000015">Deprecated</a></b></dt><dd>Use <span class="tt"><a class="el" href="#a2664fb301142ec7429b9ab6c250bbfac" title="Evaluate a monic quartic polynomial.">eval_monic_quartic()</a></span>. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000016">Deprecated</a></b></dt><dd>use eval_monic_quartic</dd></dl>
+
+</div>
+</div>
+<a id="ab6961b9dc928154ab491ff655b487555" name="ab6961b9dc928154ab491ff655b487555"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6961b9dc928154ab491ff655b487555">&#9670;&#160;</a></span>evalMonicQuartic() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PolynomialRoots::evalMonicQuartic </td>
+          <td>(</td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real const &amp;</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real &amp;</td>          <td class="paramname"><span class="paramname"><em>dp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real &amp;</td>          <td class="paramname"><span class="paramname"><em>ddp</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000017">Deprecated</a></b></dt><dd>Use <span class="tt"><a class="el" href="#a2664fb301142ec7429b9ab6c250bbfac" title="Evaluate a monic quartic polynomial.">eval_monic_quartic()</a></span>. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000018">Deprecated</a></b></dt><dd>use eval_monic_quartic</dd></dl>
+
+</div>
+</div>
+<a id="a13059be72aa0f3777b755532f635d836" name="a13059be72aa0f3777b755532f635d836"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13059be72aa0f3777b755532f635d836">&#9670;&#160;</a></span>is_multiple_root()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real, typename T_complex&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool PolynomialRoots::is_multiple_root </td>
+          <td>(</td>
+          <td class="paramtype">T_real const</td>          <td class="paramname"><span class="paramname"><em>op</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a></td>          <td class="paramname"><span class="paramname"><em>Degree</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a></td>          <td class="paramname"><span class="paramname"><em>multiplicity</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_complex const &amp;</td>          <td class="paramname"><span class="paramname"><em>centre</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Does <code class="param">op</code> have, within rounding, a root of multiplicity <code class="param">multiplicity</code> at <code class="param">centre</code>?</p>
+<p>A root of multiplicity \( m \) at \( c \) is characterised by \( p(c)=p&#39;(c)=\cdots=p^{(m-1)}(c)=0 \). In floating point those derivatives are never exactly zero, so each of them is compared with what a relative perturbation \( \varepsilon \) of the coefficients would produce in it:</p>
+<p class="formulaDsp">
+\[ \left|\frac{p^{(j)}(c)}{j!}\right| \le K\,\varepsilon\,A_j(|c|),
+    \qquad j = 0,\dots,m-1 \]
+</p>
+<p>where \( A_j \) is the same Taylor coefficient of the polynomial built with the absolute values of the coefficients. Both sides are computed by the same Horner shift, so the test is dimensionally consistent, free of any assumption on the magnitude of the roots, and automatically correct for every scalar type: <span class="tt"><a class="el" href="#ae8b6bd3149bb1e7fad708b25f0f01b67">machine_eps</a>&lt;T_real&gt;()</span> is the only precision-dependent quantity involved.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">op</td><td>polynomial coefficients in descending powers </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">Degree</td><td>polynomial degree, <span class="tt">1 &lt;= Degree &lt;= 7</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">multiplicity</td><td>multiplicity under test, <span class="tt">2 &lt;= multiplicity &lt;= Degree</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">centre</td><td>point to be tested </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> when the condition above holds </dd></dl>
+
+</div>
+</div>
+<a id="a745d0a648d13e6ce1e5822e71599a0d4" name="a745d0a648d13e6ce1e5822e71599a0d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a745d0a648d13e6ce1e5822e71599a0d4">&#9670;&#160;</a></span>jenkins_traub_roots()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384">RootsError</a> PolynomialRoots::jenkins_traub_roots </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> const *</td>          <td class="paramname"><span class="paramname"><em>op</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a></td>          <td class="paramname"><span class="paramname"><em>Degree</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> *</td>          <td class="paramname"><span class="paramname"><em>zeror</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> *</td>          <td class="paramname"><span class="paramname"><em>zeroi</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Find the roots of a generic real polynomial with the Jenkins-Traub method.</p>
+<p>The polynomial is \( op[0] x^n + op[1] x^{n-1} + \cdots + op[n] \) with \( n = \) <code class="param">Degree</code>. On success the <code class="param">Degree</code> roots are stored in <code class="param">zeror</code> / <code class="param">zeroi</code>; both arrays must be able to hold <code class="param">Degree</code> values.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">op</td><td>the coefficients of the polynomial, <span class="tt">op[0..Degree]</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">Degree</td><td>degree of the polynomial, <span class="tt">1 &lt;= Degree &lt;= <a class="el" href="#a67c31e822b0608aa370192905461808d" title="Maximum degree accepted by the Jenkins-Traub entry point.">max_degree</a></span> </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">zeror</td><td>real part of the roots </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">zeroi</td><td>imaginary part of the roots</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384ad0749aaba8b833466dfcbb0428e4f89c" title="all the roots have been computed">RootsError::SUCCESS</a></span> or the code describing the failure </dd></dl>
+
+</div>
+</div>
+<a id="a99658fed36f0cab118e3111fd7da7607" name="a99658fed36f0cab118e3111fd7da7607"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99658fed36f0cab118e3111fd7da7607">&#9670;&#160;</a></span>machepsiT()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T_real PolynomialRoots::machepsiT </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000003">Deprecated</a></b></dt><dd>Use <span class="tt"><a class="el" href="#ae8b6bd3149bb1e7fad708b25f0f01b67">machine_eps()</a></span>. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000004">Deprecated</a></b></dt><dd>use machine_eps</dd></dl>
+
+</div>
+</div>
+<a id="ae8b6bd3149bb1e7fad708b25f0f01b67" name="ae8b6bd3149bb1e7fad708b25f0f01b67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8b6bd3149bb1e7fad708b25f0f01b67">&#9670;&#160;</a></span>machine_eps()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T_real PolynomialRoots::machine_eps </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Return the machine epsilon associated with the scalar type.</p>
+<p>The primary template works for every type modelling <span class="tt">std::numeric_limits</span>; <span class="tt"><a class="el" href="#ae73a09b98676809c877ce871374351f3" title="Scalar type used by the standard-precision API.">real_type</a></span> and <span class="tt"><a class="el" href="#a22912864a1504f14748ad68164f67f88" title="High-precision scalar type used when multiprecision support is enabled.">quad_real</a></span> are specialized in the library. </p>
+
+</div>
+</div>
+<a id="acaf029c3e46039914ddf37d752e36352" name="acaf029c3e46039914ddf37d752e36352"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acaf029c3e46039914ddf37d752e36352">&#9670;&#160;</a></span>multiple_root_separation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real, typename T_complex&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T_real PolynomialRoots::multiple_root_separation </td>
+          <td>(</td>
+          <td class="paramtype">T_real const</td>          <td class="paramname"><span class="paramname"><em>op</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a></td>          <td class="paramname"><span class="paramname"><em>Degree</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a></td>          <td class="paramname"><span class="paramname"><em>multiplicity</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_complex const &amp;</td>          <td class="paramname"><span class="paramname"><em>centre</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Spread of a root of multiplicity <code class="param">multiplicity</code> of <code class="param">op</code> located at <code class="param">centre</code>, that is the accuracy such a root can be computed with.</p>
+<p>Perturbing the coefficients by a relative amount \( \varepsilon \) changes the polynomial near \( c \) by \( \varepsilon S(c) \) with \( S(c)=\sum_j |a_j||c|^{n-j} \), while locally \( p(x)\simeq \frac{p^{(m)}(c)}{m!}(x-c)^m \). Equating the two gives</p>
+<p class="formulaDsp">
+\[ \delta \simeq \left( \frac{\varepsilon\,S(c)}{|p^{(m)}(c)|/m!} \right)^{1/m} \]
+</p>
+<p>which is the familiar rule that a double root carries about half the significant digits and a triple root about a third of them. It is reported for the caller that needs a tolerance of its own; the library decides the multiplicity with <span class="tt"><a class="el" href="#a13059be72aa0f3777b755532f635d836">is_multiple_root()</a></span>, a test that does not degrade when \( p^{(m)}(c) \) happens to vanish for unrelated reasons.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">op</td><td>polynomial coefficients in descending powers </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">Degree</td><td>polynomial degree, <span class="tt">1 &lt;= Degree &lt;= 7</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">multiplicity</td><td>multiplicity of the root, <span class="tt">&gt;= 2</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">centre</td><td>location of the root </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the expected spread, 0 when not applicable </dd></dl>
+
+</div>
+</div>
+<a id="ac2b5bb76413d8bd4367c3557407e1814" name="ac2b5bb76413d8bd4367c3557407e1814"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2b5bb76413d8bd4367c3557407e1814">&#9670;&#160;</a></span>Newton_step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool PolynomialRoots::Newton_step </td>
+          <td>(</td>
+          <td class="paramtype">T_real const</td>          <td class="paramname"><span class="paramname"><em>op</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a></td>          <td class="paramname"><span class="paramname"><em>Degree</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_real &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Apply one Newton update to a real polynomial root estimate.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">op</td><td>polynomial coefficients in descending powers, <span class="tt">op[0..Degree]</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">Degree</td><td>polynomial degree, must be <span class="tt">&gt;= 1</span> </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">x</td><td>current estimate, overwritten with the updated value </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> when the step was applied, <span class="tt">false</span> when the derivative vanishes and <code class="param">x</code> is left unchanged </dd></dl>
+
+</div>
+</div>
+<a id="ab12b9346c25392fdefe1a143f0c40e2d" name="ab12b9346c25392fdefe1a143f0c40e2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab12b9346c25392fdefe1a143f0c40e2d">&#9670;&#160;</a></span>residual_tolerance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T_real PolynomialRoots::residual_tolerance </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Return the default relative tolerance used by <span class="tt">check()</span> to accept a root.</p>
+<p>The primary template returns a type-dependent multiple of the machine epsilon; <span class="tt"><a class="el" href="#ae73a09b98676809c877ce871374351f3" title="Scalar type used by the standard-precision API.">real_type</a></span> and <span class="tt"><a class="el" href="#a22912864a1504f14748ad68164f67f88" title="High-precision scalar type used when multiprecision support is enabled.">quad_real</a></span> are specialized in the library. </p>
+
+</div>
+</div>
+<a id="a5572e87ba6042f3b7d00a6863eeb080e" name="a5572e87ba6042f3b7d00a6863eeb080e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5572e87ba6042f3b7d00a6863eeb080e">&#9670;&#160;</a></span>root_backward_error()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real, typename T_complex&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T_real PolynomialRoots::root_backward_error </td>
+          <td>(</td>
+          <td class="paramtype">T_real const</td>          <td class="paramname"><span class="paramname"><em>op</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a></td>          <td class="paramname"><span class="paramname"><em>Degree</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_complex const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Relative backward error of <code class="param">x</code> seen as a root of the polynomial <code class="param">op</code>.</p>
+<p>The quantity returned is </p><p class="formulaDsp">
+\[ \frac{|p(x)|}{\sum_k |op_k|\,|x|^{n-k}} \]
+</p>
+<p> which, unlike the bare residual \( |p(x)| \), does not grow with the magnitude of the root and is therefore a meaningful accuracy indicator for both tiny and huge roots.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">op</td><td>polynomial coefficients in descending powers, <span class="tt">op[0..Degree]</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">Degree</td><td>polynomial degree, must be <span class="tt">&gt;= 0</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>point to be tested </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the relative backward error, <span class="tt">0</span> for the null polynomial </dd></dl>
+
+</div>
+</div>
+<a id="a5b4410080ead49590f043735b628f696" name="a5b4410080ead49590f043735b628f696"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b4410080ead49590f043735b628f696">&#9670;&#160;</a></span>root_multiplicities()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real, typename T_complex&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void PolynomialRoots::root_multiplicities </td>
+          <td>(</td>
+          <td class="paramtype">T_real const</td>          <td class="paramname"><span class="paramname"><em>op</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a></td>          <td class="paramname"><span class="paramname"><em>Degree</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T_complex const</td>          <td class="paramname"><span class="paramname"><em>roots</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a></td>          <td class="paramname"><span class="paramname"><em>mult</em></span>[]&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Multiplicity of each computed root, as resolvable in the working precision.</p>
+<p>The roots are grouped top down, the largest group of mutually compatible roots first: the four roots of \( (x-r)^4 \) spread over \( \varepsilon^{1/4} \), far beyond what is admissible for a double root, so a bottom-up merge would never reach multiplicity 4.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">op</td><td>polynomial coefficients in descending powers </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">Degree</td><td>polynomial degree </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">roots</td><td>the computed roots </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>number of roots, <span class="tt">&lt;= 4</span> </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">mult</td><td>multiplicity of <span class="tt"><a class="el" href="#ae747ac0959883123b975aa558a4dde2c">roots</a>[i]</span>, filled for <span class="tt">i &lt; n</span> </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae747ac0959883123b975aa558a4dde2c" name="ae747ac0959883123b975aa558a4dde2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae747ac0959883123b975aa558a4dde2c">&#9670;&#160;</a></span>roots()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int PolynomialRoots::roots </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> const *</td>          <td class="paramname"><span class="paramname"><em>op</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>Degree</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> *</td>          <td class="paramname"><span class="paramname"><em>zeror</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ae73a09b98676809c877ce871374351f3">real_type</a> *</td>          <td class="paramname"><span class="paramname"><em>zeroi</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Backward compatible wrapper of <span class="tt"><a class="el" href="#a745d0a648d13e6ce1e5822e71599a0d4">jenkins_traub_roots()</a></span> returning a plain integer error code (see <span class="tt"><a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384">RootsError</a></span>).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">op</td><td>the coefficients of the polynomial, <span class="tt">op[0..Degree]</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">Degree</td><td>degree of the polynomial, <span class="tt">1 &lt;= Degree &lt;= <a class="el" href="#a67c31e822b0608aa370192905461808d" title="Maximum degree accepted by the Jenkins-Traub entry point.">max_degree</a></span> </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">zeror</td><td>real part of the roots </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">zeroi</td><td>imaginary part of the roots</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, a negative <span class="tt"><a class="el" href="#a53e1ea0ad565b5ac2d6e2e9554d2c384">RootsError</a></span> code otherwise </dd></dl>
+
+</div>
+</div>
+<a id="a4b9c9d3aec264fce8527968798ddcd1b" name="a4b9c9d3aec264fce8527968798ddcd1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b9c9d3aec264fce8527968798ddcd1b">&#9670;&#160;</a></span>toleranceT()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T_real&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">T_real PolynomialRoots::toleranceT </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000005">Deprecated</a></b></dt><dd>Use <span class="tt"><a class="el" href="#ab12b9346c25392fdefe1a143f0c40e2d">residual_tolerance()</a></span>. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000006">Deprecated</a></b></dt><dd>use residual_tolerance</dd></dl>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="aab6620d3b25ac86e20d64d7d4d2e0696" name="aab6620d3b25ac86e20d64d7d4d2e0696"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab6620d3b25ac86e20d64d7d4d2e0696">&#9670;&#160;</a></span>MAXDEGREE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> PolynomialRoots::MAXDEGREE { <a class="el" href="#a67c31e822b0608aa370192905461808d">max_degree</a> }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000001">Deprecated</a></b></dt><dd>Use <span class="tt"><a class="el" href="#a67c31e822b0608aa370192905461808d" title="Maximum degree accepted by the Jenkins-Traub entry point.">max_degree</a></span>. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000002">Deprecated</a></b></dt><dd>use max_degree</dd></dl>
+
+</div>
+</div>
+<a id="ab5fa54b5fb73f50e4dc74c548df59008" name="ab5fa54b5fb73f50e4dc74c548df59008"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5fa54b5fb73f50e4dc74c548df59008">&#9670;&#160;</a></span>multiple_root_safety_factor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a44559b8e2d68c7722099875c998a4fa3">integer</a> PolynomialRoots::multiple_root_safety_factor { 64 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Safety factor of the multiple-root test.</p>
+<p>The test below compares quantities that should vanish with what a relative perturbation of the coefficients of size \( \varepsilon \) can produce, so a constant is needed to absorb the error accumulated while computing the roots. Measured over 100000 random polynomials spanning six decades of scale, the value 64 recognizes the exact multiple roots of every family tested (worst case 99.5%) and reports no multiplicity at all for roots separated by more than \( 10^{-5} \) in relative terms:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">factor  </th><th class="markdownTableHeadNone">detection  </th><th class="markdownTableHeadNone">false positives at 1e-6  </th><th class="markdownTableHeadNone">at 1e-5  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">8  </td><td class="markdownTableBodyNone">97.1%  </td><td class="markdownTableBodyNone">0.2%  </td><td class="markdownTableBodyNone">0.0%  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">64  </td><td class="markdownTableBodyNone">99.5%  </td><td class="markdownTableBodyNone">4.3%  </td><td class="markdownTableBodyNone">0.0%  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">256  </td><td class="markdownTableBodyNone">99.9%  </td><td class="markdownTableBodyNone">54%  </td><td class="markdownTableBodyNone">0.0%  </td></tr>
+</table>
+<p>The band around \( \sqrt{\varepsilon} \) is intrinsically ambiguous: two roots that close cannot be told apart from a double root by any algorithm, because a perturbation of the last bits of the coefficients merges them. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

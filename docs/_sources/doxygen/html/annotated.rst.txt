@@ -1,0 +1,14 @@
+.. meta::cfac268aa7837030e26e91dfc6055a4e1b3ebddec0f97acfd504782e2135987a49ee2b47232a0620bbd9c65c27a62d5a8ed0c46098ed72cccc1b9ef29375d8db
+
+:orphan:
+
+.. title:: quarticRootsFlocke: Class List
+
+Class List
+==========
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: annotated.html

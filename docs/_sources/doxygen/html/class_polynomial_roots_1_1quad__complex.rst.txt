@@ -1,0 +1,14 @@
+.. meta::e33d8458d381e3e90e4eb22d29fb2a20f209598cd9561ff7cf4a6ea3eb85c488a119946ea8d02b5afed13a36e66581073c5a1252e1caf6dbe8c4ca09d87caa57
+
+:orphan:
+
+.. title:: quarticRootsFlocke: PolynomialRoots::quad_complex Class Reference
+
+quad\_complex Class Reference
+=============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_polynomial_roots_1_1quad__complex.html

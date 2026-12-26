@@ -1,0 +1,14 @@
+.. meta::37485bcbb28159d78f08b1726bd1c7377ea7c800e645be812ad688ba5beefc232f34ff9dda00380078adb75dd40cbf66397d540d119b1669a66220230ea8585b
+
+:orphan:
+
+.. title:: quarticRootsFlocke: PolynomialRoots::real_complex Class Reference
+
+real\_complex Class Reference
+=============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_polynomial_roots_1_1real__complex.html

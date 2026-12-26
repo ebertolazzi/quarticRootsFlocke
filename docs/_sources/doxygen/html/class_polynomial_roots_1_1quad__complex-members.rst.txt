@@ -1,0 +1,14 @@
+.. meta::669fb53d79e97d8e36ad1f546f5ddf8695f581b663df2fd8022b5761fdac3a19458279a027f3836be7dad3e7414d36002debcbe237a59224f18b46ce0b2a8b3f
+
+:orphan:
+
+.. title:: quarticRootsFlocke: Member List
+
+Member List
+===========
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_polynomial_roots_1_1quad__complex-members.html

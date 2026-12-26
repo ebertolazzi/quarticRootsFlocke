@@ -1,0 +1,14 @@
+.. meta::f86b0dc3f02e4653de485b1b550b7a3f6a9e67bc66a1358bb50c16005feb02f8a171598f5ffa688bb77d3012275ce4dc6e6887d1925ffeec8969597fc22aa6a4
+
+:orphan:
+
+.. title:: quarticRootsFlocke: PolynomialRoots::CubicT&lt; T_real, T_complex &gt; Class Template Reference
+
+CubicT&lt; T\_real, T\_complex &gt; Class Template Reference
+============================================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_polynomial_roots_1_1_cubic_t.html

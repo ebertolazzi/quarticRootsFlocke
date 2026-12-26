@@ -1,0 +1,14 @@
+.. meta::4ae332b36c198288509f91a52c97a0896be4991bb788c763cd6172f2974bb7f6f239bfeff78d87131737ce57eeb72ca6826dcbda03045ef0bad18caa6c5c5144
+
+:orphan:
+
+.. title:: quarticRootsFlocke: Namespace Members
+
+Namespace Members
+=================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: namespacemembers_vars.html

@@ -1,0 +1,14 @@
+.. meta::9a67b86dbfad83f303ad6725e8d4c9581c717cea47571d38d14fb2ab6ba5f062dd67001e1ed5233bac03e8a7a020451a2eb79ca82475085c4abd2e58eca9702d
+
+:orphan:
+
+.. title:: quarticRootsFlocke: doc_generate Directory Reference
+
+doc\_generate Directory Reference
+=================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: dir_90e90c27a517096dee4d0895c1912a85.html

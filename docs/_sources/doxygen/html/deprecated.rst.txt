@@ -1,0 +1,14 @@
+.. meta::f8bb3a87067c6ff9d714dfd914659ff2c9649ba8cfeec2f0ac5a74176fa421c7b8bc411f62c813d7643640768d5ce16c8a3e995676ffa1b93f0c89161b277179
+
+:orphan:
+
+.. title:: quarticRootsFlocke: Deprecated List
+
+Deprecated List
+===============
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: deprecated.html

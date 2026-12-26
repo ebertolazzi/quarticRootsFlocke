@@ -1,0 +1,14 @@
+.. meta::cef4c93b0d40b5152ee3298d42816105106b8ffa46975ec8596cd595b7a443de560ef63621f22ca762c8d209ccc0b8eb9f048d8a1ebc226300d83344daeda79d
+
+:orphan:
+
+.. title:: quarticRootsFlocke: PolynomialRoots::detail Namespace Reference
+
+detail Namespace Reference
+==========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: namespace_polynomial_roots_1_1detail.html
