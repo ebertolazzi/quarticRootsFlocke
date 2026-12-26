@@ -170,15 +170,39 @@ ctest --test-dir build --output-on-failure
 
 | option | default | meaning |
 |---|---|---|
-| `QRF_ENABLE_TESTS` | `ON` | build the executables in `src_tests/` |
+| `QRF_ENABLE_TESTS` | `ON` (top level) | build the executables in `src_tests/` |
 | `QRF_BUILD_SHARED` | `OFF` | also build a shared library |
 | `QRF_INSTALL_LOCAL` | `ON` | install into `./lib` instead of the system prefix |
 | `QRF_ENABLE_ARBITRARY_PRECISION` | `OFF` | enable the Boost-based `HQ` solvers |
-| `QRF_BUILD_FAT` | `ON` on Apple | build universal binaries |
+| `QRF_BUILD_FAT` | `ON` on Apple (top level) | build universal binaries |
 | `QRF_GIT_VERSION` | `ON` | take the project version from the Git tags |
 
 The historical `UTILS_*` spellings are still accepted and seed the default of
 the matching `QRF_*` option, with a deprecation message.
+
+### Use it from another CMake project
+
+`FetchContent` downloads and builds the library as part of your project.
+When embedded this way the tests are not built and the Apple universal build
+is not forced, so the parent project's settings are kept; any `QRF_*` option
+can still be set before `FetchContent_MakeAvailable`.
+
+```cmake
+include( FetchContent )
+FetchContent_Declare(
+  quarticRootsFlocke
+  GIT_REPOSITORY https://github.com/ebertolazzi/quarticRootsFlocke.git
+  GIT_TAG        master   # pin to a commit or tag for reproducible builds
+)
+FetchContent_MakeAvailable( quarticRootsFlocke )
+
+add_executable( my_app main.cc )
+target_link_libraries( my_app PRIVATE quarticRootsFlocke::quarticRootsFlocke )
+```
+
+`quarticRootsFlocke::quarticRootsFlocke` is the shared library when
+`QRF_BUILD_SHARED=ON`, the static one otherwise. `add_subdirectory()` on a
+local checkout works the same way.
 
 ## Tests
 

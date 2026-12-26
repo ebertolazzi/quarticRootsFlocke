@@ -87,6 +87,20 @@ rake doc     # build this documentation
 ```
 :::
 
+:::{tab-item} FetchContent
+```cmake
+include( FetchContent )
+FetchContent_Declare(
+  quarticRootsFlocke
+  GIT_REPOSITORY https://github.com/ebertolazzi/quarticRootsFlocke.git
+  GIT_TAG        master   # pin to a commit or tag for reproducible builds
+)
+FetchContent_MakeAvailable( quarticRootsFlocke )
+
+target_link_libraries( my_app PRIVATE quarticRootsFlocke::quarticRootsFlocke )
+```
+:::
+
 ::::
 
 Requires CMake ≥ 3.28 and a C++20 compiler; Boost headers only for the optional

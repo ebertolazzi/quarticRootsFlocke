@@ -14,6 +14,7 @@ Class Members
 
       All <functions>
       Functions <functions_func>
+      Typedefs <functions_type>
 
    .. raw:: html
 

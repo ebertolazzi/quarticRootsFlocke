@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=8969bc74" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=627c2327" />
     <link rel="stylesheet" type="text/css" href="_static/doxygen-dark.css?v=b1a858a4" />
   
   <!-- So that users can add custom icons -->
@@ -478,6 +478,21 @@ rake</label><div class="sd-tab-content docutils">
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rake<span class="w"> </span>build<span class="w">   </span><span class="c1"># configure, build and install into ./lib</span>
 rake<span class="w"> </span><span class="nb">test</span><span class="w">    </span><span class="c1"># build the tests and run CTest</span>
 rake<span class="w"> </span>doc<span class="w">     </span><span class="c1"># build this documentation</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+FetchContent</label><div class="sd-tab-content docutils">
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">include</span><span class="p">(</span><span class="w"> </span><span class="s">FetchContent</span><span class="w"> </span><span class="p">)</span>
+<span class="nb">FetchContent_Declare</span><span class="p">(</span>
+<span class="w">  </span><span class="s">quarticRootsFlocke</span>
+<span class="w">  </span><span class="s">GIT_REPOSITORY</span><span class="w"> </span><span class="s">https://github.com/ebertolazzi/quarticRootsFlocke.git</span>
+<span class="w">  </span><span class="s">GIT_TAG</span><span class="w">        </span><span class="s">master</span><span class="w">   </span><span class="c"># pin to a commit or tag for reproducible builds</span>
+<span class="p">)</span>
+<span class="nb">FetchContent_MakeAvailable</span><span class="p">(</span><span class="w"> </span><span class="s">quarticRootsFlocke</span><span class="w"> </span><span class="p">)</span>
+
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="w"> </span><span class="s">my_app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">quarticRootsFlocke::quarticRootsFlocke</span><span class="w"> </span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

@@ -88,25 +88,36 @@ namespace PolynomialRoots
   };
 
   //! Convert a `RootsError` to its integer representation.
+  //!
+  //! \param[in] e  error code
+  //! \return       integer value of \p e
   inline constexpr int to_int( RootsError const e )
   { return static_cast<int>( e ); }
 
   //! Return a human readable description of a `RootsError` value.
+  //!
+  //! \param[in] e  error code
+  //! \return       null-terminated description of \p e
   [[nodiscard]] char const * to_string( RootsError e );
 
-  //!
-  //! Lightweight assertion helper used by the solvers to validate inputs.
-  //!
-  //! Throws `std::runtime_error` when \p cond is false.
-  //!
-  //! \param[in] cond  condition that must hold
-  //! \param[in] fmt   format string used to build the diagnostic message
-  //! \param[in] args  arguments interpolated in \p fmt
-  //!
+  //! Implementation helpers, not part of the public API.
   namespace detail
   {
+    //! Append the remaining \p text, which contains no more `{}` markers, to \p out.
+    //!
+    //! \param[in,out] out   stream receiving the message
+    //! \param[in]     text  trailing text of the format string
     inline void append_message( std::ostringstream & out, std::string_view text ) { out << text; }
 
+    //! Append \p text to \p out replacing the first `{}` marker with \p value.
+    //!
+    //! The remaining arguments are used recursively for the following markers.
+    //! When no marker is left the text is written unchanged.
+    //!
+    //! \param[in,out] out    stream receiving the message
+    //! \param[in]     text   format string with `{}` markers
+    //! \param[in]     value  value written in place of the first marker
+    //! \param[in]     args   values for the following markers
     template <typename T, typename... Args>
     void append_message( std::ostringstream & out, std::string_view text, T && value, Args &&... args )
     {
@@ -121,6 +132,15 @@ namespace PolynomialRoots
     }
   }  // namespace detail
 
+  //!
+  //! Lightweight assertion helper used by the solvers to validate inputs.
+  //!
+  //! Throws `std::runtime_error` when \p cond is false.
+  //!
+  //! \param[in] cond  condition that must hold
+  //! \param[in] fmt   format string used to build the diagnostic message, `{}` marks an argument
+  //! \param[in] args  arguments interpolated in \p fmt
+  //!
   template <typename... Args> inline void root_assert( bool cond, std::string_view fmt, Args &&... args )
   {
     if ( !cond )
@@ -150,6 +170,8 @@ namespace PolynomialRoots
   //! The primary template works for every type modelling `std::numeric_limits`;
   //! `real_type` and `quad_real` are specialized in the library.
   //!
+  //! \return machine epsilon of \p T_real
+  //!
   template <typename T_real> T_real machine_eps()
   { return std::numeric_limits<T_real>::epsilon(); }
 
@@ -159,21 +181,35 @@ namespace PolynomialRoots
   //! The primary template returns a type-dependent multiple of the machine
   //! epsilon; `real_type` and `quad_real` are specialized in the library.
   //!
+  //! \return default residual tolerance for \p T_real
+  //!
   template <typename T_real> T_real residual_tolerance()
   { return T_real( 1000 ) * machine_eps<T_real>(); }
 
+  //! Machine epsilon for `real_type`.
+  //! \return machine epsilon of `real_type`
   template <> real_type machine_eps<real_type>();
+  //! Default residual tolerance for `real_type`.
+  //! \return default residual tolerance of `real_type`
   template <> real_type residual_tolerance<real_type>();
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Machine epsilon for `quad_real`.
+  //! \return machine epsilon of `quad_real`
   template <> quad_real machine_eps<quad_real>();
+  //! Default residual tolerance for `quad_real`.
+  //! \return default residual tolerance of `quad_real`
   template <> quad_real residual_tolerance<quad_real>();
 #endif
 
   //! \deprecated Use `machine_eps()`.
+  //!
+  //! \return machine epsilon of \p T_real
   template <typename T_real> [[deprecated( "use machine_eps" )]] T_real machepsiT()
   { return machine_eps<T_real>(); }
 
   //! \deprecated Use `residual_tolerance()`.
+  //!
+  //! \return default residual tolerance for \p T_real
   template <typename T_real> [[deprecated( "use residual_tolerance" )]] T_real toleranceT()
   { return residual_tolerance<T_real>(); }
 
@@ -473,7 +509,9 @@ namespace PolynomialRoots
     }
 
   public:
+    //! Scalar type of the coefficients and of the real roots.
     using value_type   = T_real;
+    //! Complex type used for the roots.
     using complex_type = T_complex;
 
     //! Build an empty quadratic solver instance.
@@ -541,24 +579,34 @@ namespace PolynomialRoots
     integer num_roots() const { return m_nrts; }
 
     //! \deprecated Use `num_roots()`.
+    //!
+    //! \return number of computed roots
     [[deprecated( "use num_roots" )]] integer numRoots() const { return m_nrts; }
 
     //!
     //! Number of real roots, 0, 1 or 2.
+    //!
+    //! \return number of real roots
     //!
     integer num_real_roots() const { return m_cplx ? 0 : m_nrts; }
 
     //!
     //! Number of complex roots, 0 or 2.
     //!
+    //! \return number of complex roots
+    //!
     integer num_complex_roots() const { return m_cplx ? m_nrts : 0; }
 
     //!
     //! true if roots are complex conjugated
     //!
+    //! \return `true` when the roots include a complex conjugate pair
+    //!
     bool complex_root() const { return m_cplx; }
 
     //! \deprecated Use `complex_root()`.
+    //!
+    //! \return `true` when the roots include a complex conjugate pair
     [[deprecated( "use complex_root" )]] bool complexRoot() const { return m_cplx; }
 
     //!
@@ -569,15 +617,20 @@ namespace PolynomialRoots
     //! working precision: an exact comparison would miss every double root
     //! whose coefficients are not exactly representable.
     //!
+    //! \return `true` when a root of multiplicity exactly 2 exists
+    //!
     bool double_root() const { return has_multiplicity( 2 ); }
 
     //! \deprecated Use `double_root()`.
+    //!
+    //! \return `true` when a root of multiplicity exactly 2 exists
     [[deprecated( "use double_root" )]] bool doubleRoot() const { return double_root(); }
 
     //!
     //! Multiplicity of the \p i-th root, as resolvable in the working precision.
     //!
     //! \param[in] i root index in `[0,num_roots()-1]`
+    //! \return multiplicity of the \p i-th root
     //!
     integer root_multiplicity( integer const i ) const
     {
@@ -593,6 +646,8 @@ namespace PolynomialRoots
 
     //!
     //! Largest multiplicity among the computed roots, 0 when there is none.
+    //!
+    //! \return largest root multiplicity
     //!
     integer max_root_multiplicity() const
     {
@@ -613,6 +668,9 @@ namespace PolynomialRoots
     integer get_real_roots( T_real r[] ) const;
 
     //! \deprecated Use `get_real_roots()`.
+    //!
+    //! \param[out] r  array filled with the real roots
+    //! \return number of real roots written to \p r
     [[deprecated( "use get_real_roots" )]] integer getRealRoots( T_real r[] ) const { return get_real_roots( r ); }
 
     //!
@@ -624,6 +682,9 @@ namespace PolynomialRoots
     integer get_positive_roots( T_real r[] ) const;
 
     //! \deprecated Use `get_positive_roots()`.
+    //!
+    //! \param[out] r  array filled with the positive real roots
+    //! \return number of positive real roots written to \p r
     [[deprecated( "use get_positive_roots" )]] integer getPositiveRoots( T_real r[] ) const
     { return get_positive_roots( r ); }
 
@@ -636,6 +697,9 @@ namespace PolynomialRoots
     integer get_negative_roots( T_real r[] ) const;
 
     //! \deprecated Use `get_negative_roots()`.
+    //!
+    //! \param[out] r  array filled with the negative real roots
+    //! \return number of negative real roots written to \p r
     [[deprecated( "use get_negative_roots" )]] integer getNegativeRoots( T_real r[] ) const
     { return get_negative_roots( r ); }
 
@@ -650,6 +714,11 @@ namespace PolynomialRoots
     integer get_roots_in_range( T_real const & a, T_real const & b, T_real r[] ) const;
 
     //! \deprecated Use `get_roots_in_range()`.
+    //!
+    //! \param[in]  a  left end of the range
+    //! \param[in]  b  right end of the range
+    //! \param[out] r  array filled with the real roots in the range
+    //! \return number of real roots in \f$ [a,b] \f$ written to \p r
     [[deprecated( "use get_roots_in_range" )]] integer getRootsInRange( T_real const & a, T_real const & b, T_real r[] )
       const
     { return get_roots_in_range( a, b, r ); }
@@ -665,6 +734,11 @@ namespace PolynomialRoots
     integer get_roots_in_open_range( T_real const & a, T_real const & b, T_real r[] ) const;
 
     //! \deprecated Use `get_roots_in_open_range()`.
+    //!
+    //! \param[in]  a  left end of the range
+    //! \param[in]  b  right end of the range
+    //! \param[out] r  array filled with the real roots in the range
+    //! \return number of real roots in \f$ (a,b) \f$ written to \p r
     [[deprecated( "use get_roots_in_open_range" )]] integer getRootsInOpenRange(
       T_real const & a,
       T_real const & b,
@@ -677,6 +751,8 @@ namespace PolynomialRoots
     //! When the polynomial has a complex conjugate pair, this is the common
     //! real part of the pair returned by `root0()` and `root1()`.
     //!
+    //! \return first stored real component
+    //!
     T_real real_root0() const { return m_r0; }
 
     //! Return the second stored real component.
@@ -684,12 +760,18 @@ namespace PolynomialRoots
     //! When the polynomial has a complex conjugate pair, this is the positive
     //! imaginary part paired with `real_root0()`. Otherwise it is the second
     //! real root.
+    //!
+    //! \return second stored real component
     T_real real_root1() const { return m_r1; }
 
     //! Return the first root as a complex value.
+    //!
+    //! \return first root
     T_complex root0() const { return m_cplx ? T_complex( m_r0, m_r1 ) : T_complex( m_r0, 0 ); }
 
     //! Return the second root as a complex value.
+    //!
+    //! \return second root
     T_complex root1() const { return m_cplx ? T_complex( m_r0, -m_r1 ) : T_complex( m_r1, 0 ); }
 
     //!
@@ -713,6 +795,9 @@ namespace PolynomialRoots
     }
 
     //! \deprecated Use `get_root0()`.
+    //!
+    //! \param[out] re  real part of the first root
+    //! \param[out] im  imaginary part of the first root
     [[deprecated( "use get_root0" )]] void getRoot0( T_real & re, T_real & im ) const { return get_root0( re, im ); }
 
     //!
@@ -723,6 +808,8 @@ namespace PolynomialRoots
     void get_root0( T_complex & r ) const { r = m_cplx ? T_complex( m_r0, m_r1 ) : T_complex( m_r0, 0 ); }
 
     //! \deprecated Use `get_root0()`.
+    //!
+    //! \param[out] r  the first root
     [[deprecated( "use get_root0" )]] void getRoot0( T_complex & r ) const { return get_root0( r ); }
 
     //!
@@ -746,6 +833,9 @@ namespace PolynomialRoots
     }
 
     //! \deprecated Use `get_root1()`.
+    //!
+    //! \param[out] re  real part of the second root
+    //! \param[out] im  imaginary part of the second root
     [[deprecated( "use get_root1" )]] void getRoot1( T_real & re, T_real & im ) const { return get_root1( re, im ); }
 
     //!
@@ -756,6 +846,8 @@ namespace PolynomialRoots
     void get_root1( T_complex & r ) const { r = m_cplx ? T_complex( m_r0, -m_r1 ) : T_complex( m_r1, 0 ); }
 
     //! \deprecated Use `get_root1()`.
+    //!
+    //! \param[out] r  the second root
     [[deprecated( "use get_root1" )]] void getRoot1( T_complex & r ) const { return get_root1( r ); }
 
     //! Return the \p i-th root as a complex value.
@@ -818,6 +910,8 @@ namespace PolynomialRoots
     //!
     //! Print info of the roots of the polynomial.
     //!
+    //! \param[out] s  stream where the report is written
+    //!
     void info( ostream_type & s ) const;
 
     //!
@@ -830,17 +924,24 @@ namespace PolynomialRoots
     //!
     //! Check tolerance and quality of the computed roots, printing a report.
     //!
+    //! \param[out] s  stream where the report is written
+    //! \return `true` when every computed root has a relative backward error below `residual_tolerance<T_real>()`
+    //!
     [[nodiscard]] bool check( ostream_type & s ) const;
 
     //!
     //! Silent version of `check()`: `true` when every computed root has a
     //! relative backward error below `residual_tolerance<T_real>()`.
     //!
+    //! \return `true` when all the computed roots pass the check
+    //!
     [[nodiscard]] bool check() const { return backward_error() <= residual_tolerance<T_real>(); }
   };
 
+  //! Quadratic solver in standard precision (`real_type`).
   using Quadratic = QuadraticT<real_type, real_complex>;
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Quadratic solver in high precision (`quad_real`).
   using QuadraticHQ = QuadraticT<quad_real, quad_complex>;
 #endif
 
@@ -966,7 +1067,9 @@ namespace PolynomialRoots
     }
 
   public:
+    //! Scalar type of the coefficients and of the real roots.
     using value_type   = T_real;
+    //! Complex type used for the roots.
     using complex_type = T_complex;
 
     //!
@@ -1032,27 +1135,39 @@ namespace PolynomialRoots
     //!
     //! Number of found roots.
     //!
+    //! \return number of computed roots
+    //!
     integer num_roots() const { return m_nrts; }
 
     //! \deprecated Use `num_roots()`.
+    //!
+    //! \return number of computed roots
     [[deprecated( "use num_roots" )]] integer numRoots() const { return m_nrts; }
 
     //!
     //! Number of real roots, 0, 1, 2 or 3.
+    //!
+    //! \return number of real roots
     //!
     integer num_real_roots() const { return m_cplx ? m_nrts - 2 : m_nrts; }
 
     //!
     //! Number of complex roots, 0 or 2.
     //!
+    //! \return number of complex roots
+    //!
     integer num_complex_roots() const { return m_cplx ? 2 : 0; }
 
     //!
     //! Has complex roots?
     //!
+    //! \return `true` when the roots include a complex conjugate pair
+    //!
     bool complex_root() const { return m_cplx; }
 
     //! \deprecated Use `complex_root()`.
+    //!
+    //! \return `true` when the roots include a complex conjugate pair
     [[deprecated( "use complex_root" )]] bool complexRoot() const { return m_cplx; }
 
     //!
@@ -1063,23 +1178,32 @@ namespace PolynomialRoots
     //! deflation, and therefore missed the double root of, say,
     //! \f$ (x-1)^2(x-2) \f$ whenever Newton isolated one of the two equal roots.
     //!
+    //! \return `true` when a root of multiplicity exactly 2 exists
+    //!
     bool double_root() const { return has_multiplicity( 2 ); }
 
     //! \deprecated Use `double_root()`.
+    //!
+    //! \return `true` when a root of multiplicity exactly 2 exists
     [[deprecated( "use double_root" )]] bool doubleRoot() const { return double_root(); }
 
     //!
     //! Has a root of multiplicity exactly 3?
     //!
+    //! \return `true` when a root of multiplicity exactly 3 exists
+    //!
     bool triple_root() const { return has_multiplicity( 3 ); }
 
     //! \deprecated Use `triple_root()`.
+    //!
+    //! \return `true` when a root of multiplicity exactly 3 exists
     [[deprecated( "use triple_root" )]] bool tripleRoot() const { return triple_root(); }
 
     //!
     //! Multiplicity of the \p i-th root, as resolvable in the working precision.
     //!
     //! \param[in] i root index in `[0,num_roots()-1]`
+    //! \return multiplicity of the \p i-th root
     //!
     integer root_multiplicity( integer const i ) const
     {
@@ -1095,6 +1219,8 @@ namespace PolynomialRoots
 
     //!
     //! Largest multiplicity among the computed roots, 0 when there is none.
+    //!
+    //! \return largest root multiplicity
     //!
     integer max_root_multiplicity() const
     {
@@ -1115,6 +1241,9 @@ namespace PolynomialRoots
     integer get_real_roots( T_real r[] ) const;
 
     //! \deprecated Use `get_real_roots()`.
+    //!
+    //! \param[out] r  array filled with the real roots
+    //! \return number of real roots written to \p r
     [[deprecated( "use get_real_roots" )]] integer getRealRoots( T_real r[] ) const { return get_real_roots( r ); }
 
     //!
@@ -1126,6 +1255,9 @@ namespace PolynomialRoots
     integer get_positive_roots( T_real r[] ) const;
 
     //! \deprecated Use `get_positive_roots()`.
+    //!
+    //! \param[out] r  array filled with the positive real roots
+    //! \return number of positive real roots written to \p r
     [[deprecated( "use get_positive_roots" )]] integer getPositiveRoots( T_real r[] ) const
     { return get_positive_roots( r ); }
 
@@ -1138,6 +1270,9 @@ namespace PolynomialRoots
     integer get_negative_roots( T_real r[] ) const;
 
     //! \deprecated Use `get_negative_roots()`.
+    //!
+    //! \param[out] r  array filled with the negative real roots
+    //! \return number of negative real roots written to \p r
     [[deprecated( "use get_negative_roots" )]] integer getNegativeRoots( T_real r[] ) const
     { return get_negative_roots( r ); }
 
@@ -1152,6 +1287,11 @@ namespace PolynomialRoots
     integer get_roots_in_range( T_real const & a, T_real const & b, T_real r[] ) const;
 
     //! \deprecated Use `get_roots_in_range()`.
+    //!
+    //! \param[in]  a  left end of the range
+    //! \param[in]  b  right end of the range
+    //! \param[out] r  array filled with the real roots in the range
+    //! \return number of real roots in \f$ [a,b] \f$ written to \p r
     [[deprecated( "use get_roots_in_range" )]] integer getRootsInRange( T_real const & a, T_real const & b, T_real r[] )
       const
     { return get_roots_in_range( a, b, r ); }
@@ -1167,6 +1307,11 @@ namespace PolynomialRoots
     integer get_roots_in_open_range( T_real const & a, T_real const & b, T_real r[] ) const;
 
     //! \deprecated Use `get_roots_in_open_range()`.
+    //!
+    //! \param[in]  a  left end of the range
+    //! \param[in]  b  right end of the range
+    //! \param[out] r  array filled with the real roots in the range
+    //! \return number of real roots in \f$ (a,b) \f$ written to \p r
     [[deprecated( "use get_roots_in_open_range" )]] integer getRootsInOpenRange(
       T_real const & a,
       T_real const & b,
@@ -1179,34 +1324,49 @@ namespace PolynomialRoots
     //! When `complex_root()` is true, this is the common real part of the
     //! conjugate pair returned by `root0()` and `root1()`.
     //!
+    //! \return first stored real component
+    //!
     T_real real_root0() const { return m_r0; }
 
     //! Return the second stored real component.
     //!
     //! When `complex_root()` is true, this is the positive imaginary part of
     //! the conjugate pair. Otherwise it is the second real root.
+    //!
+    //! \return second stored real component
     T_real real_root1() const { return m_r1; }
 
     //! Return the third stored real root.
+    //!
+    //! \return third stored real component
     T_real real_root2() const { return m_r2; }
 
     //!
     //! First complex or real root.
+    //!
+    //! \return first root
     //!
     T_complex root0() const { return m_cplx ? T_complex( m_r0, m_r1 ) : T_complex( m_r0, 0 ); }
 
     //!
     //! Second complex or real root.
     //!
+    //! \return second root
+    //!
     T_complex root1() const { return m_cplx ? T_complex( m_r0, -m_r1 ) : T_complex( m_r1, 0 ); }
 
     //!
     //! Third complex or real root.
     //!
+    //! \return third root
+    //!
     T_complex root2() const { return T_complex( m_r2, 0 ); }
 
     //!
     //! First complex or real root.
+    //!
+    //! \param[out] re  real part of the first root
+    //! \param[out] im  imaginary part of the first root
     //!
     void get_root0( T_real & re, T_real & im ) const
     {
@@ -1223,18 +1383,28 @@ namespace PolynomialRoots
     }
 
     //! \deprecated Use `get_root0()`.
+    //!
+    //! \param[out] re  real part of the first root
+    //! \param[out] im  imaginary part of the first root
     [[deprecated( "use get_root0" )]] void getRoot0( T_real & re, T_real & im ) const { get_root0( re, im ); }
 
     //!
     //! First complex or real root.
     //!
+    //! \param[out] r  the first root
+    //!
     void get_root0( T_complex & r ) const { r = m_cplx ? T_complex( m_r0, m_r1 ) : T_complex( m_r0, 0 ); }
 
     //! \deprecated Use `get_root0()`.
+    //!
+    //! \param[out] r  the first root
     [[deprecated( "use get_root0" )]] void getRoot0( T_complex & r ) const { get_root0( r ); }
 
     //!
     //! Second complex or real root.
+    //!
+    //! \param[out] re  real part of the second root
+    //! \param[out] im  imaginary part of the second root
     //!
     void get_root1( T_real & re, T_real & im ) const
     {
@@ -1251,18 +1421,28 @@ namespace PolynomialRoots
     }
 
     //! \deprecated Use `get_root1()`.
+    //!
+    //! \param[out] re  real part of the second root
+    //! \param[out] im  imaginary part of the second root
     [[deprecated( "use get_root1" )]] void getRoot1( T_real & re, T_real & im ) const { get_root1( re, im ); }
 
     //!
     //! Second complex or real root.
     //!
+    //! \param[out] r  the second root
+    //!
     void get_root1( T_complex & r ) const { r = m_cplx ? T_complex( m_r0, -m_r1 ) : T_complex( m_r1, 0 ); }
 
     //! \deprecated Use `get_root1()`.
+    //!
+    //! \param[out] r  the second root
     [[deprecated( "use get_root1" )]] void getRoot1( T_complex & r ) const { get_root1( r ); }
 
     //!
     //! Third complex or real root.
+    //!
+    //! \param[out] re  real part of the third root
+    //! \param[out] im  imaginary part of the third root
     //!
     void get_root2( T_real & re, T_real & im ) const
     {
@@ -1271,14 +1451,21 @@ namespace PolynomialRoots
     }
 
     //! \deprecated Use `get_root2()`.
+    //!
+    //! \param[out] re  real part of the third root
+    //! \param[out] im  imaginary part of the third root
     [[deprecated( "use get_root2" )]] void getRoot2( T_real & re, T_real & im ) const { get_root2( re, im ); }
 
     //!
     //! Third complex or real root.
     //!
+    //! \param[out] r  the third root
+    //!
     void get_root2( T_complex & r ) const { r = T_complex( m_r2, 0 ); }
 
     //! \deprecated Use `get_root2()`.
+    //!
+    //! \param[out] r  the third root
     [[deprecated( "use get_root2" )]] void getRoot2( T_complex & r ) const { get_root2( r ); }
 
     //! Return the \p i-th root as a complex value.
@@ -1341,6 +1528,8 @@ namespace PolynomialRoots
     //!
     //! Print info of the roots of the polynomial.
     //!
+    //! \param[out] s  stream where the report is written
+    //!
     void info( ostream_type & s ) const;
 
     //!
@@ -1353,17 +1542,24 @@ namespace PolynomialRoots
     //!
     //! Check tolerance and quality of the computed roots, printing a report.
     //!
+    //! \param[out] s  stream where the report is written
+    //! \return `true` when every computed root has a relative backward error below `residual_tolerance<T_real>()`
+    //!
     [[nodiscard]] bool check( ostream_type & s ) const;
 
     //!
     //! Silent version of `check()`: `true` when every computed root has a
     //! relative backward error below `residual_tolerance<T_real>()`.
     //!
+    //! \return `true` when all the computed roots pass the check
+    //!
     [[nodiscard]] bool check() const { return backward_error() <= residual_tolerance<T_real>(); }
   };
 
+  //! Cubic solver in standard precision (`real_type`).
   using Cubic = CubicT<real_type, real_complex>;
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Cubic solver in high precision (`quad_real`).
   using CubicHQ = CubicT<quad_real, quad_complex>;
 #endif
 
@@ -1499,7 +1695,9 @@ namespace PolynomialRoots
     bool cplx3() const { return m_ncplx > 2; }
 
   public:
+    //! Scalar type of the coefficients and of the real roots.
     using value_type   = T_real;
+    //! Complex type used for the roots.
     using complex_type = T_complex;
 
     //! Build an empty quartic solver instance.
@@ -1566,39 +1764,57 @@ namespace PolynomialRoots
     //!
     //! Number of roots found.
     //!
+    //! \return number of computed roots
+    //!
     integer num_roots() const { return m_nreal + m_ncplx; }
 
     //! \deprecated Use `num_roots()`.
+    //!
+    //! \return number of computed roots
     [[deprecated( "use num_roots" )]] integer numRoots() const { return m_nreal + m_ncplx; }
 
     //!
     //! Number of real roots.
     //!
+    //! \return number of real roots
+    //!
     integer num_real_roots() const { return m_nreal; }
 
     //! \deprecated Use `num_real_roots()`.
+    //!
+    //! \return number of real roots
     [[deprecated( "use num_real_roots" )]] integer numRealRoots() const { return m_nreal; }
 
     //!
     //! Number of complex roots.
     //!
+    //! \return number of complex roots
+    //!
     integer num_complex_roots() const { return m_ncplx; }
 
     //! \deprecated Use `num_complex_roots()`.
+    //!
+    //! \return number of complex roots
     [[deprecated( "use num_complex_roots" )]] integer numComplexRoots() const { return m_ncplx; }
 
     //!
     //! Has a root of multiplicity exactly 2?
+    //!
+    //! \return `true` when a root of multiplicity exactly 2 exists
     //!
     bool double_root() const { return has_multiplicity( 2 ); }
 
     //!
     //! Has a root of multiplicity exactly 3?
     //!
+    //! \return `true` when a root of multiplicity exactly 3 exists
+    //!
     bool triple_root() const { return has_multiplicity( 3 ); }
 
     //!
     //! Has a root of multiplicity 4, that is \f$ p(x) = a (x-r)^4 \f$?
+    //!
+    //! \return `true` when a root of multiplicity 4 exists
     //!
     bool quadruple_root() const { return has_multiplicity( 4 ); }
 
@@ -1606,6 +1822,7 @@ namespace PolynomialRoots
     //! Multiplicity of the \p i-th root, as resolvable in the working precision.
     //!
     //! \param[in] i root index in `[0,num_roots()-1]`
+    //! \return multiplicity of the \p i-th root
     //!
     integer root_multiplicity( integer const i ) const
     {
@@ -1621,6 +1838,8 @@ namespace PolynomialRoots
 
     //!
     //! Largest multiplicity among the computed roots, 0 when there is none.
+    //!
+    //! \return largest root multiplicity
     //!
     integer max_root_multiplicity() const
     {
@@ -1641,6 +1860,9 @@ namespace PolynomialRoots
     integer get_real_roots( T_real r[] ) const;
 
     //! \deprecated Use `get_real_roots()`.
+    //!
+    //! \param[out] r  array filled with the real roots
+    //! \return number of real roots written to \p r
     [[deprecated( "use get_real_roots" )]] integer getRealRoots( T_real r[] ) const { return get_real_roots( r ); }
 
     //!
@@ -1652,6 +1874,9 @@ namespace PolynomialRoots
     integer get_positive_roots( T_real r[] ) const;
 
     //! \deprecated Use `get_positive_roots()`.
+    //!
+    //! \param[out] r  array filled with the positive real roots
+    //! \return number of positive real roots written to \p r
     [[deprecated( "use get_positive_roots" )]] integer getPositiveRoots( T_real r[] ) const
     { return get_positive_roots( r ); }
 
@@ -1664,6 +1889,9 @@ namespace PolynomialRoots
     integer get_negative_roots( T_real r[] ) const;
 
     //! \deprecated Use `get_negative_roots()`.
+    //!
+    //! \param[out] r  array filled with the negative real roots
+    //! \return number of negative real roots written to \p r
     [[deprecated( "use get_negative_roots" )]] integer getNegativeRoots( T_real r[] ) const
     { return get_negative_roots( r ); }
 
@@ -1678,6 +1906,11 @@ namespace PolynomialRoots
     integer get_roots_in_range( T_real const & a, T_real const & b, T_real r[] ) const;
 
     //! \deprecated Use `get_roots_in_range()`.
+    //!
+    //! \param[in]  a  left end of the range
+    //! \param[in]  b  right end of the range
+    //! \param[out] r  array filled with the real roots in the range
+    //! \return number of real roots in \f$ [a,b] \f$ written to \p r
     [[deprecated( "use get_roots_in_range" )]] integer getRootsInRange( T_real const & a, T_real const & b, T_real r[] )
       const
     { return get_roots_in_range( a, b, r ); }
@@ -1693,6 +1926,11 @@ namespace PolynomialRoots
     integer get_roots_in_open_range( T_real const & a, T_real const & b, T_real r[] ) const;
 
     //! \deprecated Use `get_roots_in_open_range()`.
+    //!
+    //! \param[in]  a  left end of the range
+    //! \param[in]  b  right end of the range
+    //! \param[out] r  array filled with the real roots in the range
+    //! \return number of real roots in \f$ (a,b) \f$ written to \p r
     [[deprecated( "use get_roots_in_open_range" )]] integer getRootsInOpenRange(
       T_real const & a,
       T_real const & b,
@@ -1705,48 +1943,67 @@ namespace PolynomialRoots
     //! When `num_complex_roots() > 0`, this is the real part of the first
     //! conjugate pair returned by `root0()` and `root1()`.
     //!
+    //! \return first stored real component
+    //!
     T_real real_root0() const { return m_r0; }
 
     //! Return the second stored real component.
     //!
     //! When `num_complex_roots() > 0`, this is the positive imaginary part of
     //! the first conjugate pair. Otherwise it is the second real root.
+    //!
+    //! \return second stored real component
     T_real real_root1() const { return m_r1; }
 
     //! Return the third stored real component.
     //!
     //! When `num_complex_roots() > 2`, this is the real part of the second
     //! conjugate pair returned by `root2()` and `root3()`.
+    //!
+    //! \return third stored real component
     T_real real_root2() const { return m_r2; }
 
     //! Return the fourth stored real component.
     //!
     //! When `num_complex_roots() > 2`, this is the positive imaginary part of
     //! the second conjugate pair. Otherwise it is the fourth real root.
+    //!
+    //! \return fourth stored real component
     T_real real_root3() const { return m_r3; }
 
     //!
     //! Return the first root as a complex value.
+    //!
+    //! \return first root
     //!
     T_complex root0() const { return cplx0() ? T_complex( m_r0, m_r1 ) : T_complex( m_r0, 0 ); }
 
     //!
     //! Return the second root as a complex value.
     //!
+    //! \return second root
+    //!
     T_complex root1() const { return cplx1() ? T_complex( m_r0, -m_r1 ) : T_complex( m_r1, 0 ); }
 
     //!
     //! Return the third root as a complex value.
+    //!
+    //! \return third root
     //!
     T_complex root2() const { return cplx2() ? T_complex( m_r2, m_r3 ) : T_complex( m_r2, 0 ); }
 
     //!
     //! Return the fourth root as a complex value.
     //!
+    //! \return fourth root
+    //!
     T_complex root3() const { return cplx3() ? T_complex( m_r2, -m_r3 ) : T_complex( m_r3, 0 ); }
 
     //!
     //! First real or complex root.
+    //!
+    //! \param[out] re  real part of the first root
+    //! \param[out] im  imaginary part of the first root
     //!
     void get_root0( T_real & re, T_real & im ) const
     {
@@ -1763,10 +2020,15 @@ namespace PolynomialRoots
     }
 
     //! \deprecated Use `get_root0()`.
+    //!
+    //! \param[out] re  real part of the first root
+    //! \param[out] im  imaginary part of the first root
     [[deprecated( "use get_root0" )]] void getRoot0( T_real & re, T_real & im ) const { get_root0( re, im ); }
 
     //!
     //! First real or complex root.
+    //!
+    //! \param[out] r  the first root
     //!
     void get_root0( T_complex & r ) const
     {
@@ -1777,10 +2039,15 @@ namespace PolynomialRoots
     }
 
     //! \deprecated Use `get_root0()`.
+    //!
+    //! \param[out] r  the first root
     [[deprecated( "use get_root0" )]] void getRoot0( T_complex & r ) const { get_root0( r ); }
 
     //!
     //! Second real or complex root.
+    //!
+    //! \param[out] re  real part of the second root
+    //! \param[out] im  imaginary part of the second root
     //!
     void get_root1( T_real & re, T_real & im ) const
     {
@@ -1797,10 +2064,15 @@ namespace PolynomialRoots
     }
 
     //! \deprecated Use `get_root1()`.
+    //!
+    //! \param[out] re  real part of the second root
+    //! \param[out] im  imaginary part of the second root
     [[deprecated( "use get_root1" )]] void getRoot1( T_real & re, T_real & im ) const { get_root1( re, im ); }
 
     //!
     //! Second real or complex root.
+    //!
+    //! \param[out] r  the second root
     //!
     void get_root1( T_complex & r ) const
     {
@@ -1811,10 +2083,15 @@ namespace PolynomialRoots
     }
 
     //! \deprecated Use `get_root1()`.
+    //!
+    //! \param[out] r  the second root
     [[deprecated( "use get_root1" )]] void getRoot1( T_complex & r ) const { get_root1( r ); }
 
     //!
     //! Third real or complex root.
+    //!
+    //! \param[out] re  real part of the third root
+    //! \param[out] im  imaginary part of the third root
     //!
     void get_root2( T_real & re, T_real & im ) const
     {
@@ -1831,10 +2108,15 @@ namespace PolynomialRoots
     }
 
     //! \deprecated Use `get_root2()`.
+    //!
+    //! \param[out] re  real part of the third root
+    //! \param[out] im  imaginary part of the third root
     [[deprecated( "use get_root2" )]] void getRoot2( T_real & re, T_real & im ) const { get_root2( re, im ); }
 
     //!
     //! Third real or complex root.
+    //!
+    //! \param[out] r  the third root
     //!
     void get_root2( T_complex & r ) const
     {
@@ -1845,10 +2127,15 @@ namespace PolynomialRoots
     }
 
     //! \deprecated Use `get_root2()`.
+    //!
+    //! \param[out] r  the third root
     [[deprecated( "use get_root2" )]] void getRoot2( T_complex & r ) const { get_root2( r ); }
 
     //!
     //! Fourth real or complex root.
+    //!
+    //! \param[out] re  real part of the fourth root
+    //! \param[out] im  imaginary part of the fourth root
     //!
     void get_root3( T_real & re, T_real & im ) const
     {
@@ -1865,10 +2152,15 @@ namespace PolynomialRoots
     }
 
     //! \deprecated Use `get_root3()`.
+    //!
+    //! \param[out] re  real part of the fourth root
+    //! \param[out] im  imaginary part of the fourth root
     [[deprecated( "use get_root3" )]] void getRoot3( T_real & re, T_real & im ) const { get_root3( re, im ); }
 
     //!
     //! Fourth real or complex root.
+    //!
+    //! \param[out] r  the fourth root
     //!
     void get_root3( T_complex & r ) const
     {
@@ -1879,6 +2171,8 @@ namespace PolynomialRoots
     }
 
     //! \deprecated Use `get_root3()`.
+    //!
+    //! \param[out] r  the fourth root
     [[deprecated( "use get_root3" )]] void getRoot3( T_complex & r ) const { get_root3( r ); }
 
     //! Return the \p i-th root as a complex value.
@@ -1943,6 +2237,8 @@ namespace PolynomialRoots
     //!
     //! Print info of the roots of the polynomial.
     //!
+    //! \param[out] s  stream where the report is written
+    //!
     void info( ostream_type & s ) const;
 
     //!
@@ -1955,17 +2251,24 @@ namespace PolynomialRoots
     //!
     //! Check tolerance and quality of the computed roots, printing a report.
     //!
+    //! \param[out] s  stream where the report is written
+    //! \return `true` when every computed root has a relative backward error below `residual_tolerance<T_real>()`
+    //!
     [[nodiscard]] bool check( ostream_type & s ) const;
 
     //!
     //! Silent version of `check()`: `true` when every computed root has a
     //! relative backward error below `residual_tolerance<T_real>()`.
     //!
+    //! \return `true` when all the computed roots pass the check
+    //!
     [[nodiscard]] bool check() const { return backward_error() <= residual_tolerance<T_real>(); }
   };
 
+  //! Quartic solver in standard precision (`real_type`).
   using Quartic = QuarticT<real_type, real_complex>;
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Quartic solver in high precision (`quad_real`).
   using QuarticHQ = QuarticT<quad_real, quad_complex>;
 #endif
 
@@ -1995,6 +2298,13 @@ namespace PolynomialRoots
   }
 
   //! Evaluate a monic cubic polynomial and its first derivative.
+  //!
+  //! \param[in]  x    evaluation point
+  //! \param[in]  a    coefficient of \f$ x^2 \f$
+  //! \param[in]  b    coefficient of \f$ x \f$
+  //! \param[in]  c    constant coefficient
+  //! \param[out] p    value of the polynomial at \p x
+  //! \param[out] dp   first derivative at \p x
   template <typename T_real> inline void eval_monic_cubic(
     T_real const & x,
     T_real const & a,
@@ -2011,6 +2321,14 @@ namespace PolynomialRoots
   }
 
   //! Evaluate a monic cubic polynomial and its first two derivatives.
+  //!
+  //! \param[in]  x    evaluation point
+  //! \param[in]  a    coefficient of \f$ x^2 \f$
+  //! \param[in]  b    coefficient of \f$ x \f$
+  //! \param[in]  c    constant coefficient
+  //! \param[out] p    value of the polynomial at \p x
+  //! \param[out] dp   first derivative at \p x
+  //! \param[out] ddp  second derivative at \p x
   template <typename T_real> inline void eval_monic_cubic(
     T_real const & x,
     T_real const & a,
@@ -2029,6 +2347,13 @@ namespace PolynomialRoots
   }
 
   //! Evaluate a monic quartic polynomial.
+  //!
+  //! \param[in]  x    evaluation point
+  //! \param[in]  a    coefficient of \f$ x^3 \f$
+  //! \param[in]  b    coefficient of \f$ x^2 \f$
+  //! \param[in]  c    coefficient of \f$ x \f$
+  //! \param[in]  d    constant coefficient
+  //! \return       value of \f$ x^4 + a x^3 + b x^2 + c x + d \f$
   template <typename T_real> inline T_real eval_monic_quartic(
     T_real const & x,
     T_real const & a,
@@ -2045,6 +2370,14 @@ namespace PolynomialRoots
   }
 
   //! Evaluate a monic quartic polynomial and its first derivative.
+  //!
+  //! \param[in]  x    evaluation point
+  //! \param[in]  a    coefficient of \f$ x^3 \f$
+  //! \param[in]  b    coefficient of \f$ x^2 \f$
+  //! \param[in]  c    coefficient of \f$ x \f$
+  //! \param[in]  d    constant coefficient
+  //! \param[out] p    value of the polynomial at \p x
+  //! \param[out] dp   first derivative at \p x
   template <typename T_real> inline void eval_monic_quartic(
     T_real const & x,
     T_real const & a,
@@ -2064,6 +2397,15 @@ namespace PolynomialRoots
   }
 
   //! Evaluate a monic quartic polynomial and its first two derivatives.
+  //!
+  //! \param[in]  x    evaluation point
+  //! \param[in]  a    coefficient of \f$ x^3 \f$
+  //! \param[in]  b    coefficient of \f$ x^2 \f$
+  //! \param[in]  c    coefficient of \f$ x \f$
+  //! \param[in]  d    constant coefficient
+  //! \param[out] p    value of the polynomial at \p x
+  //! \param[out] dp   first derivative at \p x
+  //! \param[out] ddp  second derivative at \p x
   template <typename T_real> inline void eval_monic_quartic(
     T_real const & x,
     T_real const & a,
@@ -2100,6 +2442,12 @@ namespace PolynomialRoots
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   //! \deprecated Use `eval_monic_cubic()`.
+  //!
+  //! \param[in]  x    evaluation point
+  //! \param[in]  a    coefficient of \f$ x^2 \f$
+  //! \param[in]  b    coefficient of \f$ x \f$
+  //! \param[in]  c    constant coefficient
+  //! \return       value of \f$ x^3 + a x^2 + b x + c \f$
   template <typename T_real> [[deprecated( "use eval_monic_cubic" )]] inline T_real evalMonicCubic(
     T_real const & x,
     T_real const & a,
@@ -2108,6 +2456,13 @@ namespace PolynomialRoots
   { return eval_monic_cubic( x, a, b, c ); }
 
   //! \deprecated Use `eval_monic_cubic()`.
+  //!
+  //! \param[in]  x    evaluation point
+  //! \param[in]  a    coefficient of \f$ x^2 \f$
+  //! \param[in]  b    coefficient of \f$ x \f$
+  //! \param[in]  c    constant coefficient
+  //! \param[out] p    value of the polynomial at \p x
+  //! \param[out] dp   first derivative at \p x
   template <typename T_real> [[deprecated( "use eval_monic_cubic" )]] inline void evalMonicCubic(
     T_real const & x,
     T_real const & a,
@@ -2118,6 +2473,14 @@ namespace PolynomialRoots
   { eval_monic_cubic( x, a, b, c, p, dp ); }
 
   //! \deprecated Use `eval_monic_cubic()`.
+  //!
+  //! \param[in]  x    evaluation point
+  //! \param[in]  a    coefficient of \f$ x^2 \f$
+  //! \param[in]  b    coefficient of \f$ x \f$
+  //! \param[in]  c    constant coefficient
+  //! \param[out] p    value of the polynomial at \p x
+  //! \param[out] dp   first derivative at \p x
+  //! \param[out] ddp  second derivative at \p x
   template <typename T_real> [[deprecated( "use eval_monic_cubic" )]] inline void evalMonicCubic(
     T_real const & x,
     T_real const & a,
@@ -2129,6 +2492,13 @@ namespace PolynomialRoots
   { eval_monic_cubic( x, a, b, c, p, dp, ddp ); }
 
   //! \deprecated Use `eval_monic_quartic()`.
+  //!
+  //! \param[in]  x    evaluation point
+  //! \param[in]  a    coefficient of \f$ x^3 \f$
+  //! \param[in]  b    coefficient of \f$ x^2 \f$
+  //! \param[in]  c    coefficient of \f$ x \f$
+  //! \param[in]  d    constant coefficient
+  //! \return       value of \f$ x^4 + a x^3 + b x^2 + c x + d \f$
   template <typename T_real> [[deprecated( "use eval_monic_quartic" )]] inline T_real evalMonicQuartic(
     T_real const & x,
     T_real const & a,
@@ -2138,6 +2508,14 @@ namespace PolynomialRoots
   { return eval_monic_quartic( x, a, b, c, d ); }
 
   //! \deprecated Use `eval_monic_quartic()`.
+  //!
+  //! \param[in]  x    evaluation point
+  //! \param[in]  a    coefficient of \f$ x^3 \f$
+  //! \param[in]  b    coefficient of \f$ x^2 \f$
+  //! \param[in]  c    coefficient of \f$ x \f$
+  //! \param[in]  d    constant coefficient
+  //! \param[out] p    value of the polynomial at \p x
+  //! \param[out] dp   first derivative at \p x
   template <typename T_real> [[deprecated( "use eval_monic_quartic" )]] inline void evalMonicQuartic(
     T_real const & x,
     T_real const & a,
@@ -2149,6 +2527,15 @@ namespace PolynomialRoots
   { eval_monic_quartic( x, a, b, c, d, p, dp ); }
 
   //! \deprecated Use `eval_monic_quartic()`.
+  //!
+  //! \param[in]  x    evaluation point
+  //! \param[in]  a    coefficient of \f$ x^3 \f$
+  //! \param[in]  b    coefficient of \f$ x^2 \f$
+  //! \param[in]  c    coefficient of \f$ x \f$
+  //! \param[in]  d    constant coefficient
+  //! \param[out] p    value of the polynomial at \p x
+  //! \param[out] dp   first derivative at \p x
+  //! \param[out] ddp  second derivative at \p x
   template <typename T_real> [[deprecated( "use eval_monic_quartic" )]] inline void evalMonicQuartic(
     T_real const & x,
     T_real const & a,

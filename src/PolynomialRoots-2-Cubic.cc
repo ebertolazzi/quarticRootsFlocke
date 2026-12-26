@@ -30,10 +30,19 @@ namespace PolynomialRoots
   using std::cbrt;
   using std::sqrt;
 
+  //! Return the constant 1/3 as a `T_real`.
+  //!
+  //! \return 1 / 3 computed in the precision of `T_real`
   template <typename T_real> inline T_real one_third()
   { return T_real( 1 ) / T_real( 3 ); }
+  //! Return the constant 1/27 as a `T_real`.
+  //!
+  //! \return 1 / 27 computed in the precision of `T_real`
   template <typename T_real> inline T_real one_27th()
   { return T_real( 1 ) / T_real( 27 ); }
+  //! Return the constant 2/27 as a `T_real`.
+  //!
+  //! \return 2 / 27 computed in the precision of `T_real`
   template <typename T_real> inline T_real two_27th()
   { return T_real( 2 ) / T_real( 27 ); }
 

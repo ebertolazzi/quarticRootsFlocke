@@ -1,0 +1,14 @@
+.. meta::5fc9e7027fed09ff7fa7fb6b5dd3db3463df026cf6347b202ebf686b82b9c31de33a75485033325ef5ee25d548c7af52afa294cbe157810921777ec663650855
+
+:orphan:
+
+.. title:: quarticRootsFlocke: Class Members - Typedefs
+
+Class Members - Typedefs
+========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: functions_type.html

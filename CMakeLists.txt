@@ -61,8 +61,16 @@ endif()
 #   -DUTILS_BUILD_FAT=OFF
 #   -DUTILS_FAT_ARCHITECTURES=arm64
 #   -DCMAKE_OSX_ARCHITECTURES=arm64\;x86_64
+# When the project is embedded (FetchContent / add_subdirectory) it must not
+# change the parent's architectures, nor build its tests by default.
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  set(QRF_IS_TOP_LEVEL ON)
+else()
+  set(QRF_IS_TOP_LEVEL OFF)
+endif()
+
 set(UTILS_BUILD_FAT_DEFAULT OFF)
-if(CMAKE_HOST_APPLE OR CMAKE_SYSTEM_NAME MATCHES "Darwin|iOS|tvOS|watchOS|visionOS")
+if(QRF_IS_TOP_LEVEL AND (CMAKE_HOST_APPLE OR CMAKE_SYSTEM_NAME MATCHES "Darwin|iOS|tvOS|watchOS|visionOS"))
   set(UTILS_BUILD_FAT_DEFAULT ON)
 endif()
 if(DEFINED UTILS_BUILD_FAT AND NOT DEFINED QRF_BUILD_FAT)
@@ -120,7 +128,7 @@ macro(qrf_option name docstring default)
 endmacro()
 
 qrf_option(GIT_VERSION "Get version from GIT command" ON)
-qrf_option(ENABLE_TESTS "Enable compilation of testing targets" ON)
+qrf_option(ENABLE_TESTS "Enable compilation of testing targets" ${QRF_IS_TOP_LEVEL})
 qrf_option(BUILD_SHARED "Enable shared option compilation" OFF)
 qrf_option(INSTALL_LOCAL "Enable installation on local directory" ON)
 qrf_option(TWEAK_VERSION_IS_TIMESTAMP "Sets tweak version to timestamp" OFF)
@@ -276,7 +284,7 @@ endif()
 # CMAKE_BUILD_TYPE.  Multi-configuration generators such as Visual Studio and
 # Xcode use CMAKE_CONFIGURATION_TYPES and ignore CMAKE_BUILD_TYPE.  Default to
 # Release only when neither mechanism has already been selected.
-if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+if(PROJECT_IS_TOP_LEVEL AND NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
   set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release RelWithDebInfo MinSizeRel)
 endif()
@@ -728,6 +736,18 @@ if(UTILS_BUILD_SHARED)
   qrf_configure_target(${UTILS_NAMESPACE}_${PROJECT_NAME})
   qrf_add_platform_library_alias(${UTILS_NAMESPACE}_${PROJECT_NAME} ${PROJECT_NAME} SHARED)
   list(APPEND TARGETS_TO_BE_INSTALLED ${UTILS_NAMESPACE}_${PROJECT_NAME})
+endif()
+
+# --------------------------------------------------------------------------
+# Consumer-facing alias
+# --------------------------------------------------------------------------
+# quarticRootsFlocke::quarticRootsFlocke is the name to link against after
+# FetchContent_MakeAvailable() or add_subdirectory(): it points to the shared
+# library when QRF_BUILD_SHARED is ON, to the static one otherwise.
+if(UTILS_BUILD_SHARED)
+  add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${UTILS_NAMESPACE}_${PROJECT_NAME})
+else()
+  add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${UTILS_NAMESPACE}_${PROJECT_NAME}_Static)
 endif()
 
 # --------------------------------------------------------------------------

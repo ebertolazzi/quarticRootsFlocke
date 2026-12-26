@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8969bc74" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=627c2327" />
     <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
   
   <!-- So that users can add custom icons -->
@@ -488,27 +488,101 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="headertitle"><div class="title">PolynomialRoots::detail Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Implementation helpers, not part of the public API.  
+<a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ab5f90e5983e6476e7e1add746d7bfadb" id="r_ab5f90e5983e6476e7e1add746d7bfadb"><td class="memItemLeft"><a id="ab5f90e5983e6476e7e1add746d7bfadb" name="ab5f90e5983e6476e7e1add746d7bfadb"></a>
-void&#160;</td><td class="memItemRight"><b>append_message</b> (std::ostringstream &amp;out, std::string_view text)</td></tr>
-<tr class="memitem:a04c3312e0f99e436b615a150bf1822f1" id="r_a04c3312e0f99e436b615a150bf1822f1"><td class="memTemplParams" colspan="2"><a id="a04c3312e0f99e436b615a150bf1822f1" name="a04c3312e0f99e436b615a150bf1822f1"></a>
-template&lt;typename T, typename... Args&gt; </td></tr>
-<tr class="memitem:a04c3312e0f99e436b615a150bf1822f1 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><b>append_message</b> (std::ostringstream &amp;out, std::string_view text, T &amp;&amp;value, Args &amp;&amp;... args)</td></tr>
+<tr class="memitem:ab5f90e5983e6476e7e1add746d7bfadb" id="r_ab5f90e5983e6476e7e1add746d7bfadb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab5f90e5983e6476e7e1add746d7bfadb">append_message</a> (std::ostringstream &amp;out, std::string_view text)</td></tr>
+<tr class="memitem:a04c3312e0f99e436b615a150bf1822f1" id="r_a04c3312e0f99e436b615a150bf1822f1"><td class="memTemplParams" colspan="2">template&lt;typename T, typename... Args&gt; </td></tr>
+<tr class="memitem:a04c3312e0f99e436b615a150bf1822f1 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a04c3312e0f99e436b615a150bf1822f1">append_message</a> (std::ostringstream &amp;out, std::string_view text, T &amp;&amp;value, Args &amp;&amp;... args)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Lightweight assertion helper used by the solvers to validate inputs.</p>
-<p>Throws <span class="tt">std::runtime_error</span> when <code class="param">cond</code> is false.</p>
+<div class="textblock"><p>Implementation helpers, not part of the public API. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ab5f90e5983e6476e7e1add746d7bfadb" name="ab5f90e5983e6476e7e1add746d7bfadb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5f90e5983e6476e7e1add746d7bfadb">&#9670;&#160;</a></span>append_message() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PolynomialRoots::detail::append_message </td>
+          <td>(</td>
+          <td class="paramtype">std::ostringstream &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>text</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Append the remaining <code class="param">text</code>, which contains no more <span class="tt">{}</span> markers, to <code class="param">out</code>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">cond</td><td>condition that must hold </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">fmt</td><td>format string used to build the diagnostic message </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>arguments interpolated in <code class="param">fmt</code> </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">out</td><td>stream receiving the message </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">text</td><td>trailing text of the format string </td></tr>
   </table>
   </dd>
 </dl>
-</div></div><!-- contents -->
+
+</div>
+</div>
+<a id="a04c3312e0f99e436b615a150bf1822f1" name="a04c3312e0f99e436b615a150bf1822f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04c3312e0f99e436b615a150bf1822f1">&#9670;&#160;</a></span>append_message() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename... Args&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void PolynomialRoots::detail::append_message </td>
+          <td>(</td>
+          <td class="paramtype">std::ostringstream &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Append <code class="param">text</code> to <code class="param">out</code> replacing the first <span class="tt">{}</span> marker with <code class="param">value</code>.</p>
+<p>The remaining arguments are used recursively for the following markers. When no marker is left the text is written unchanged.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">out</td><td>stream receiving the message </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">text</td><td>format string with <span class="tt">{}</span> markers </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>value written in place of the first marker </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>values for the following markers </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
 Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0

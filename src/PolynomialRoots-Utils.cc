@@ -25,15 +25,19 @@
 namespace PolynomialRoots
 {
 
+  //! Specialization of `machine_eps()` for `real_type`.
   template <> real_type machine_eps<real_type>()
   { return std::numeric_limits<real_type>::epsilon(); }
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Specialization of `machine_eps()` for `quad_real`.
   template <> quad_real machine_eps<quad_real>()
   { return std::numeric_limits<quad_real>::epsilon(); }
 #endif
+  //! Specialization of `residual_tolerance()` for `real_type`.
   template <> real_type residual_tolerance<real_type>()
   { return 1e-12; }
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Specialization of `residual_tolerance()` for `quad_real`.
   template <> quad_real residual_tolerance<quad_real>()
   { return quad_real( "1e-20" ); }
 #endif
@@ -75,8 +79,20 @@ namespace PolynomialRoots
     return res;
   }
 
+  //! Explicit instantiation of `eval_poly()` for standard-precision (`real_type`) data.
+  //!
+  //! \param[in] op      polynomial coefficients in descending powers, `op[0..Degree]`
+  //! \param[in] Degree  polynomial degree, must be `>= 0`
+  //! \param[in] x       evaluation point
+  //! \return            value of the polynomial at \p x
   template double eval_poly( double const op[], integer const Degree, double const & x );
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Explicit instantiation of `eval_poly()` for high-precision (`quad_real`) data.
+  //!
+  //! \param[in] op      polynomial coefficients in descending powers, `op[0..Degree]`
+  //! \param[in] Degree  polynomial degree, must be `>= 0`
+  //! \param[in] x       evaluation point
+  //! \return            value of the polynomial at \p x
   template quad_real eval_poly( quad_real const op[], integer const Degree, quad_real const & x );
 #endif
 
@@ -137,8 +153,22 @@ namespace PolynomialRoots
     }
   }
 
+  //! Explicit instantiation of `eval_poly_Dpoly()` for standard-precision (`real_type`) data.
+  //!
+  //! \param[in]  op      polynomial coefficients in descending powers, `op[0..Degree]`
+  //! \param[in]  Degree  polynomial degree, must be `>= 0`
+  //! \param[in]  x       evaluation point
+  //! \param[out] p       polynomial value at \p x
+  //! \param[out] dp      derivative value at \p x
   template void eval_poly_Dpoly( double const op[], integer const Degree, double const & x, double & p, double & dp );
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Explicit instantiation of `eval_poly_Dpoly()` for high-precision (`quad_real`) data.
+  //!
+  //! \param[in]  op      polynomial coefficients in descending powers, `op[0..Degree]`
+  //! \param[in]  Degree  polynomial degree, must be `>= 0`
+  //! \param[in]  x       evaluation point
+  //! \param[out] p       polynomial value at \p x
+  //! \param[out] dp      derivative value at \p x
   template void eval_poly_Dpoly(
     quad_real const   op[],
     integer const     Degree,
@@ -168,8 +198,22 @@ namespace PolynomialRoots
     return true;
   }
 
+  //! Explicit instantiation of `Newton_step()` for standard-precision (`real_type`) data.
+  //!
+  //! \param[in]     op      polynomial coefficients in descending powers, `op[0..Degree]`
+  //! \param[in]     Degree  polynomial degree, must be `>= 1`
+  //! \param[in,out] x       current estimate, overwritten with the updated value
+  //! \return                `true` when the step was applied, `false` when the
+  //!                        derivative vanishes and \p x is left unchanged
   template bool Newton_step( double const op[], integer const Degree, double & x );
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Explicit instantiation of `Newton_step()` for high-precision (`quad_real`) data.
+  //!
+  //! \param[in]     op      polynomial coefficients in descending powers, `op[0..Degree]`
+  //! \param[in]     Degree  polynomial degree, must be `>= 1`
+  //! \param[in,out] x       current estimate, overwritten with the updated value
+  //! \return                `true` when the step was applied, `false` when the
+  //!                        derivative vanishes and \p x is left unchanged
   template bool Newton_step( quad_real const op[], integer const Degree, quad_real & x );
 #endif
 
@@ -202,8 +246,20 @@ namespace PolynomialRoots
     return res;
   }
 
+  //! Explicit instantiation of `eval_poly_complex()` for standard-precision (`real_type`) data.
+  //!
+  //! \param[in] op      polynomial coefficients in descending powers, `op[0..Degree]`
+  //! \param[in] Degree  polynomial degree, must be `>= 0`
+  //! \param[in] x       complex evaluation point
+  //! \return            value of the polynomial at \p x
   template real_complex eval_poly_complex( real_type const op[], integer const Degree, real_complex const & x );
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Explicit instantiation of `eval_poly_complex()` for high-precision (`quad_real`) data.
+  //!
+  //! \param[in] op      polynomial coefficients in descending powers, `op[0..Degree]`
+  //! \param[in] Degree  polynomial degree, must be `>= 0`
+  //! \param[in] x       complex evaluation point
+  //! \return            value of the polynomial at \p x
   template quad_complex eval_poly_complex( quad_real const op[], integer const Degree, quad_complex const & x );
 #endif
 
@@ -260,8 +316,20 @@ namespace PolynomialRoots
     return abs( val ) / den;
   }
 
+  //! Explicit instantiation of `root_backward_error()` for standard-precision (`real_type`) data.
+  //!
+  //! \param[in] op      polynomial coefficients in descending powers, `op[0..Degree]`
+  //! \param[in] Degree  polynomial degree, must be `>= 0`
+  //! \param[in] x       point to be tested
+  //! \return            the relative backward error, `0` for the null polynomial
   template real_type root_backward_error( real_type const op[], integer const Degree, real_complex const & x );
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Explicit instantiation of `root_backward_error()` for high-precision (`quad_real`) data.
+  //!
+  //! \param[in] op      polynomial coefficients in descending powers, `op[0..Degree]`
+  //! \param[in] Degree  polynomial degree, must be `>= 0`
+  //! \param[in] x       point to be tested
+  //! \return            the relative backward error, `0` for the null polynomial
   template quad_real root_backward_error( quad_real const op[], integer const Degree, quad_complex const & x );
 #endif
 
@@ -334,12 +402,26 @@ namespace PolynomialRoots
     return true;
   }
 
+  //! Explicit instantiation of `is_multiple_root()` for standard-precision (`real_type`) data.
+  //!
+  //! \param[in] op            polynomial coefficients in descending powers
+  //! \param[in] Degree        polynomial degree, `1 <= Degree <= 7`
+  //! \param[in] multiplicity  multiplicity under test, `2 <= multiplicity <= Degree`
+  //! \param[in] centre        point to be tested
+  //! \return                  `true` when the condition above holds
   template bool is_multiple_root<real_type, real_complex>(
     real_type const      op[],
     integer const        Degree,
     integer const        multiplicity,
     real_complex const & centre );
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Explicit instantiation of `is_multiple_root()` for high-precision (`quad_real`) data.
+  //!
+  //! \param[in] op            polynomial coefficients in descending powers
+  //! \param[in] Degree        polynomial degree, `1 <= Degree <= 7`
+  //! \param[in] multiplicity  multiplicity under test, `2 <= multiplicity <= Degree`
+  //! \param[in] centre        point to be tested
+  //! \return                  `true` when the condition above holds
   template bool is_multiple_root<quad_real, quad_complex>(
     quad_real const      op[],
     integer const        Degree,
@@ -388,12 +470,26 @@ namespace PolynomialRoots
     }
   }
 
+  //! Explicit instantiation of `multiple_root_separation()` for standard-precision (`real_type`) data.
+  //!
+  //! \param[in] op            polynomial coefficients in descending powers
+  //! \param[in] Degree        polynomial degree, `1 <= Degree <= 7`
+  //! \param[in] multiplicity  multiplicity of the root, `>= 2`
+  //! \param[in] centre        location of the root
+  //! \return                  the expected spread, 0 when not applicable
   template real_type multiple_root_separation<real_type, real_complex>(
     real_type const      op[],
     integer const        Degree,
     integer const        multiplicity,
     real_complex const & centre );
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Explicit instantiation of `multiple_root_separation()` for high-precision (`quad_real`) data.
+  //!
+  //! \param[in] op            polynomial coefficients in descending powers
+  //! \param[in] Degree        polynomial degree, `1 <= Degree <= 7`
+  //! \param[in] multiplicity  multiplicity of the root, `>= 2`
+  //! \param[in] centre        location of the root
+  //! \return                  the expected spread, 0 when not applicable
   template quad_real multiple_root_separation<quad_real, quad_complex>(
     quad_real const      op[],
     integer const        Degree,
@@ -521,6 +617,13 @@ namespace PolynomialRoots
     }
   }
 
+  //! Explicit instantiation of `root_multiplicities()` for standard-precision (`real_type`) data.
+  //!
+  //! \param[in]  op     polynomial coefficients in descending powers
+  //! \param[in]  Degree polynomial degree
+  //! \param[in]  roots  the computed roots
+  //! \param[in]  n      number of roots, `<= 4`
+  //! \param[out] mult   multiplicity of `roots[i]`, filled for `i < n`
   template void root_multiplicities<real_type, real_complex>(
     real_type const    op[],
     integer const      Degree,
@@ -528,6 +631,13 @@ namespace PolynomialRoots
     integer const      n,
     integer            mult[] );
 #if POLYNOMIAL_ROOTS_HAS_MULTIPRECISION
+  //! Explicit instantiation of `root_multiplicities()` for high-precision (`quad_real`) data.
+  //!
+  //! \param[in]  op     polynomial coefficients in descending powers
+  //! \param[in]  Degree polynomial degree
+  //! \param[in]  roots  the computed roots
+  //! \param[in]  n      number of roots, `<= 4`
+  //! \param[out] mult   multiplicity of `roots[i]`, filled for `i < n`
   template void root_multiplicities<quad_real, quad_complex>(
     quad_real const    op[],
     integer const      Degree,

@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=8969bc74" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=627c2327" />
     <link rel="stylesheet" type="text/css" href="_static/doxygen-dark.css?v=b1a858a4" />
   
   <!-- So that users can add custom icons -->
@@ -474,7 +474,7 @@ rake<span class="w"> </span><span class="nb">test</span><span class="w">    </sp
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QRF_ENABLE_TESTS</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ON</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ON</span></code> (top level)</p></td>
 <td><p>build the executables in <code class="docutils literal notranslate"><span class="pre">src_tests/</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QRF_BUILD_SHARED</span></code></p></td>
@@ -490,7 +490,7 @@ rake<span class="w"> </span><span class="nb">test</span><span class="w">    </sp
 <td><p>enable the Boost-based <code class="docutils literal notranslate"><span class="pre">HQ</span></code> solvers</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QRF_BUILD_FAT</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ON</span></code> on Apple</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ON</span></code> on Apple (top level)</p></td>
 <td><p>build universal binaries</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QRF_GIT_VERSION</span></code></p></td>
@@ -501,6 +501,28 @@ rake<span class="w"> </span><span class="nb">test</span><span class="w">    </sp
 </table>
 </div>
 </section>
+</section>
+<section id="use-it-from-another-cmake-project">
+<h2>Use it from another CMake project<a class="headerlink" href="#use-it-from-another-cmake-project" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">FetchContent</span></code> downloads and builds the library as part of your project.
+When embedded this way the tests are not built and the Apple universal build
+is not forced, so the parent project’s settings are kept; any <code class="docutils literal notranslate"><span class="pre">QRF_*</span></code> option
+can still be set before <code class="docutils literal notranslate"><span class="pre">FetchContent_MakeAvailable</span></code>.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">include</span><span class="p">(</span><span class="w"> </span><span class="s">FetchContent</span><span class="w"> </span><span class="p">)</span>
+<span class="nb">FetchContent_Declare</span><span class="p">(</span>
+<span class="w">  </span><span class="s">quarticRootsFlocke</span>
+<span class="w">  </span><span class="s">GIT_REPOSITORY</span><span class="w"> </span><span class="s">https://github.com/ebertolazzi/quarticRootsFlocke.git</span>
+<span class="w">  </span><span class="s">GIT_TAG</span><span class="w">        </span><span class="s">master</span><span class="w">   </span><span class="c"># pin to a commit or tag for reproducible builds</span>
+<span class="p">)</span>
+<span class="nb">FetchContent_MakeAvailable</span><span class="p">(</span><span class="w"> </span><span class="s">quarticRootsFlocke</span><span class="w"> </span><span class="p">)</span>
+
+<span class="nb">add_executable</span><span class="p">(</span><span class="w"> </span><span class="s">my_app</span><span class="w"> </span><span class="s">main.cc</span><span class="w"> </span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="w"> </span><span class="s">my_app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">quarticRootsFlocke::quarticRootsFlocke</span><span class="w"> </span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">quarticRootsFlocke::quarticRootsFlocke</span></code> is the shared library when
+<code class="docutils literal notranslate"><span class="pre">QRF_BUILD_SHARED=ON</span></code>, the static one otherwise. <code class="docutils literal notranslate"><span class="pre">add_subdirectory()</span></code> on a
+local checkout works the same way.</p>
 </section>
 <section id="c-usage">
 <h2>C++ usage<a class="headerlink" href="#c-usage" title="Link to this heading">#</a></h2>
@@ -584,6 +606,7 @@ SIAM Journal on Numerical Analysis, 7(4), 1970.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cmake-options">CMake options</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-it-from-another-cmake-project">Use it from another CMake project</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-usage">C++ usage</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#degree-2-3-4">Degree 2, 3, 4</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#any-degree-jenkins-traub">Any degree: Jenkins-Traub</a></li>
